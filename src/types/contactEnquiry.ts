@@ -17,6 +17,5 @@ export interface ContactEnquiryData {
   description: string;
   contacts: ContactPerson[];
   visit: VisitDetails;
-  googleFormUrl: string;
   googleMapUrl: string;
 }

@@ -1,6 +1,7 @@
 import "./ContactEnquiry.css";
 
 import DepartmentSectionHeading from "../DepartmentSectionHeading/DepartmentSectionHeading";
+import EnquiryForm from "../EnquiryForm/EnquiryForm";
 
 import { contactEnquiryData } from "../../data/contactEnquiryData";
 
@@ -39,7 +40,7 @@ const ContactEnquiry = () => {
         </div>
 
         <div className="contact-enquiry__form">
-            <iframe title="Admission Enquiry Form" src={data.googleFormUrl} className="contact-enquiry__form-frame" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <EnquiryForm variant="inline" />
         </div>
 
         <div className="visit-us">

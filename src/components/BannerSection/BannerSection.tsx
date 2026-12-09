@@ -1,6 +1,7 @@
 import "./BannerSection.css";
 import { useEffect, useRef, useState } from "react";
 import LatestNews from "../LatestNews/LatestNews";
+import { useEnquiry } from "../../context/EnquiryContext";
 
 interface BannerSlide {
   image: string;
@@ -24,6 +25,7 @@ function BannerSection({
   carouselSlides,
   fullImage = false,
 }: BannerSectionProps) {
+  const { openEnquiry } = useEnquiry();
   const slides = homeHeroSlides?.length
     ? homeHeroSlides
     : carouselSlides?.length
@@ -94,9 +96,9 @@ function BannerSection({
                     </p>
                   </div>
                   <nav className="home-hero__actions" aria-label="Homepage banner actions">
-                    <a className="home-hero__action home-hero__action--apply" href="https://docs.google.com/forms/d/13meA-3MxbPAW-cDO2Z4xKnQmR49Q6h4pQwFgd6rgu0E/closedform">
+                    <button className="home-hero__action home-hero__action--apply" type="button" onClick={openEnquiry}>
                       Apply Now
-                    </a>
+                    </button>
                     <button className="home-hero__action home-hero__action--news" type="button" onClick={() => setIsLatestNewsOpen(true)}>
                       Latest News
                     </button>

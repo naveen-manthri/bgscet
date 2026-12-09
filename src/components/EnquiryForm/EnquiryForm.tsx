@@ -17,8 +17,12 @@ declare global {
 }
 
 const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY || "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+const noop = () => {};
 
-const EnquiryForm: React.FC<EnquiryFormProps> = ({ isOpen, onClose }) => {
+const EnquiryForm: React.FC<EnquiryFormProps> = (props) => {
+  const isInline = props.variant === "inline";
+  const isOpen = isInline || props.isOpen;
+  const onClose = isInline ? noop : props.onClose;
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState<EnquiryFormData>(initialEnquiryFormData);
@@ -76,7 +80,7 @@ const EnquiryForm: React.FC<EnquiryFormProps> = ({ isOpen, onClose }) => {
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isInline) return;
 
     const { body, documentElement } = document;
     const previousBodyOverflow = body.style.overflow;
@@ -123,13 +127,13 @@ const EnquiryForm: React.FC<EnquiryFormProps> = ({ isOpen, onClose }) => {
       documentElement.style.overflow = previousRootOverflow;
       previouslyFocused?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, isInline, onClose]);
 
   const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onClose();
   };
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = event.target;
     setFormData((previous) => ({ ...previous, [name]: value }));
   };
@@ -146,40 +150,64 @@ const EnquiryForm: React.FC<EnquiryFormProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  return createPortal(
-    <div className="enquiry-form" role="presentation" onMouseDown={handleOverlayClick}>
-      <div className="enquiry-form__container flex flex-column" ref={dialogRef}  role="dialog"  aria-modal="true" aria-labelledby="enquiry-form-title" tabIndex={-1} >
-        <button type="button" className="enquiry-form__close" onClick={onClose} aria-label="Close enquiry form" >
+  const formContent = (
+    <div
+      className="enquiry-form__container flex flex-column"
+      ref={dialogRef}
+      role={isInline ? undefined : "dialog"}
+      aria-modal={isInline ? undefined : true}
+      aria-labelledby={isInline ? "contact-enquiry-form-title" : "enquiry-form-title"}
+      tabIndex={isInline ? undefined : -1}
+    >
+      {!isInline && (
+        <button type="button" className="enquiry-form__close" onClick={onClose} aria-label="Close enquiry form">
           ×
         </button>
+      )}
 
-        <h2 className="enquiry-form__title" id="enquiry-form-title">
-          Enquiry Form
-        </h2>
-        <div className="enquiry-form__underline" />
+      <h2 className="enquiry-form__title" id={isInline ? "contact-enquiry-form-title" : "enquiry-form-title"}>
+        {isInline ? "Contact Form" : "Enquiry Form"}
+      </h2>
+      <div className="enquiry-form__underline" />
 
-        <form className="enquiry-form__form flex flex-column" action={FORMSUBMIT_ENDPOINT} method="POST" onSubmit={handleEnquirySubmit}>
-          <FormSubmitFields formName="Enquiry Form" />
-          <input ref={firstInputRef} className="enquiry-form__input" type="text" name="name" placeholder="Name" value={formData.name} onChange={handleInputChange} required />
-          <input className="enquiry-form__input" type="tel" name="mobile" placeholder="Mobile Number" value={formData.mobile} onChange={handleInputChange} required />
-          <input className="enquiry-form__input" type="email" name="email" placeholder="Email ID" value={formData.email} onChange={handleInputChange} required />
-          <input className="enquiry-form__input" type="text" name="course" placeholder="Course" value={formData.course} onChange={handleInputChange} required />
-          <textarea className="enquiry-form__textarea" name="notes" placeholder="Notes" rows={5} value={formData.notes} onChange={handleInputChange} />
+      <form className="enquiry-form__form flex flex-column" action={FORMSUBMIT_ENDPOINT} method="POST" onSubmit={handleEnquirySubmit}>
+        <FormSubmitFields formName="Enquiry Form" />
+        <input ref={firstInputRef} className="enquiry-form__input" type="text" name="name" placeholder="Name" value={formData.name} onChange={handleInputChange} required />
+        <input className="enquiry-form__input" type="tel" name="mobile" placeholder="Mobile Number" value={formData.mobile} onChange={handleInputChange} required />
+        <input className="enquiry-form__input" type="email" name="email" placeholder="Email ID" value={formData.email} onChange={handleInputChange} required />
+        <select className="enquiry-form__input" name="course" value={formData.course} onChange={handleInputChange} required>
+          <option value="" disabled>Select a course</option>
+          <option value="CSE">Computer Science and Engineering (CSE)</option>
+          <option value="ISE">Information Science and Engineering (ISE)</option>
+          <option value="AIML">Artificial Intelligence and Machine Learning (AI&amp;ML)</option>
+          <option value="AI & DS">Artificial Intelligence and Data Science (AI &amp; DS)</option>
+          <option value="CSD">Computer Science and Design (CSD)</option>
+        </select>
+        <textarea className="enquiry-form__textarea" name="notes" placeholder="Notes" rows={5} value={formData.notes} onChange={handleInputChange} />
 
-          <label className="enquiry-form__terms flex flex-align-start">
-            <input type="checkbox" name="Accepted Terms" value="Yes" checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} required />
-            <span>By clicking submit you are agreeing to our terms and conditions and privacy policy.</span>
-          </label>
+        <label className="enquiry-form__terms flex flex-align-start">
+          <input type="checkbox" name="Accepted Terms" value="Yes" checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} required />
+          <span>By clicking submit you are agreeing to our terms and conditions and privacy policy.</span>
+        </label>
 
-          <div className="enquiry-form__bottom flex flex-align-center flex-justify-between">
-            <div className="enquiry-form__captcha flex flex-align-center flex-one">
-              <div ref={captchaContainer} />
-            </div>
-            <button type="submit" className="enquiry-form__submit">Submit</button>
+        <div className="enquiry-form__bottom flex flex-align-center flex-justify-between">
+          <div className="enquiry-form__captcha flex flex-align-center flex-one">
+            <div ref={captchaContainer} />
           </div>
-          {!captchaVerified && <p className="enquiry-form__captcha-message" role="status">Complete the reCAPTCHA before submitting.</p>}
-        </form>
-      </div>
+          <button type="submit" className="enquiry-form__submit">Submit</button>
+        </div>
+        {!captchaVerified && <p className="enquiry-form__captcha-message" role="status">Complete the reCAPTCHA before submitting.</p>}
+      </form>
+    </div>
+  );
+
+  if (isInline) {
+    return <div className="enquiry-form enquiry-form--inline">{formContent}</div>;
+  }
+
+  return createPortal(
+    <div className="enquiry-form" role="presentation" onMouseDown={handleOverlayClick}>
+      {formContent}
     </div>,
     document.body
   );
