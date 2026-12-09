@@ -1,5 +1,8 @@
 import type { PlacementOffersData } from '../../types/placementOffers';
 import SectionHeading from '../common/SectionHeading';
+import TitleImageCarousel from '../TitleImageCarousel/TitleImageCarousel';
+import placementImageOne from '../../assets/images/bgscetPlacements/IMG-20261209-WA0011.jpg';
+import placementImageTwo from '../../assets/images/bgscetPlacements/IMG-20261209-WA0012.jpg';
 import './PlacementOffers.css';
 
 interface PlacementOffersProps {
@@ -11,6 +14,18 @@ function PlacementOffers({ data }: PlacementOffersProps) {
     <section className="placement-offers section-space" aria-label={`${data.subtitle} ${data.title}`}>
       <div className="container">
         <SectionHeading subtitle={data.subtitle} title={data.title} underline center />
+
+        <TitleImageCarousel
+          title="BGSCET placement highlights"
+          images={[
+            { src: placementImageOne, alt: 'BGSCET placement highlights, photograph 1' },
+            { src: placementImageTwo, alt: 'BGSCET placement highlights, photograph 2' },
+          ]}
+          className="placement-offers__carousel"
+          imageAspectRatio="16 / 7"
+          showTitle={false}
+          autoPlay
+        />
 
         <ul className="placement-offers__departments">
           {data.departments.map((department) => (

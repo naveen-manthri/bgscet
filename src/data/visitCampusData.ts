@@ -5,10 +5,10 @@ export interface VisitCampusData {
 }
 
 export const visitCampusData: VisitCampusData = {
-  label: "Admissions 2026-27",
+  label: "Admissions 2026-2027",
 
   title: "Your Engineering\nJourney Starts Here.",
 
   description:
-    "Applications For The 2026-27 Intake Are Now Open.\nMerit-Based Scholarships And Rolling Admissions Available.",
+    "Applications For The 2026-2027 Intake Are Now Open.\nMerit-Based Scholarships And Rolling Admissions Available.",
 };

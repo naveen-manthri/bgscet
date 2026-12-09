@@ -18,6 +18,28 @@
   list-style: none;
 }
 
+.placement-offers__carousel {
+  width: 100%;
+  margin: 2rem auto 0;
+}
+
+.placement-offers__carousel .title-image-carousel__image-frame {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.placement-offers__carousel .title-image-carousel__image,
+.placement-offers__carousel .title-image-carousel__slide-image {
+  object-fit: contain;
+  background-color: transparent;
+}
+
+.placement-offers__carousel .title-image-carousel__controls {
+  margin-top: 0.85rem;
+}
+
 .placement-offers__department {
   display: flex;
   flex: 1 1 5rem;

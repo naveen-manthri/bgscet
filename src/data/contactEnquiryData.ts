@@ -1,7 +1,7 @@
 import type { ContactEnquiryData } from "../types/contactEnquiry";
 
 export const contactEnquiryData: ContactEnquiryData = {
-  title: "Enquire About The 2026–27 Batch",
+  title: "Enquire About The 2026–2027 Batch",
 
   description:
     "Fill this form and our admissions team will guide you through every step – from documents to scholarship to your first day on campus.",

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import "./TitleImageCarousel.css";
 
@@ -12,6 +12,8 @@ export interface TitleImageCarouselProps {
   images: TitleImageCarouselImage[];
   className?: string;
   imageAspectRatio?: string;
+  showTitle?: boolean;
+  autoPlay?: boolean;
 }
 
 function TitleImageCarousel({
@@ -19,12 +21,26 @@ function TitleImageCarousel({
   images,
   className = "",
   imageAspectRatio = "16 / 9",
+  showTitle = true,
+  autoPlay = false,
 }: TitleImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragStartX = useRef<number | null>(null);
   const dragPointerId = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!autoPlay || images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % images.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [autoPlay, images.length]);
 
   if (images.length === 0) return null;
 
@@ -94,7 +110,7 @@ function TitleImageCarousel({
 
   return (
     <section className={`title-image-carousel ${className}`.trim()} aria-label={title}>
-      <h2 className="title-image-carousel__title">{title}</h2>
+      {showTitle && <h2 className="title-image-carousel__title">{title}</h2>}
       <div
         className="title-image-carousel__image-frame"
         style={{ aspectRatio: imageAspectRatio }}
