@@ -11,33 +11,104 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: clamp(1rem, 3vw, 1.5rem);
-  max-width: 62rem;
-  margin: 0 auto 2rem;
-  margin-top: 1.5rem;
-  padding: 0;
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  overflow-y: auto;
+  margin: 0;
+  padding: 1rem;
   list-style: none;
 }
 
 .placement-offers__carousel {
-  width: 100%;
+  width: min(100%, 56rem);
   margin: 2rem auto 0;
+  --placement-offers-carousel-accent: #cd4326;
 }
 
-.placement-offers__carousel .title-image-carousel__image-frame {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: none;
+.placement-offers__carousel-frame {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  min-height: 16rem;
+  overflow: hidden;
+  touch-action: pan-y;
 }
 
-.placement-offers__carousel .title-image-carousel__image,
-.placement-offers__carousel .title-image-carousel__slide-image {
+.placement-offers__carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 300ms ease;
+  user-select: none;
+  will-change: transform;
+}
+
+.placement-offers__carousel-frame--dragging .placement-offers__carousel-track {
+  transition: none;
+}
+
+.placement-offers__carousel-slide {
+  display: grid;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  place-items: center;
+}
+
+.placement-offers__carousel-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  background-color: transparent;
+  pointer-events: none;
 }
 
-.placement-offers__carousel .title-image-carousel__controls {
+.placement-offers__carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
   margin-top: 0.85rem;
+}
+
+.placement-offers__carousel-arrow {
+  display: grid;
+  width: 3.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--placement-offers-carousel-accent);
+  cursor: pointer;
+}
+
+.placement-offers__carousel-arrow svg {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  overflow: visible;
+}
+
+.placement-offers__carousel-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 2;
+}
+
+.placement-offers__carousel-arrow:hover {
+  color: #a9321b;
+}
+
+.placement-offers__carousel-arrow:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .placement-offers__department {
@@ -101,7 +172,7 @@
 
 @media (min-width: 64rem) {
   .placement-offers__departments {
-    gap: clamp(2rem, 3vw, 2.75rem);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
   }
 
   .placement-offers__department {
@@ -110,6 +181,14 @@
 }
 
 @media (max-width: 37.5rem) {
+  .placement-offers__carousel {
+    margin-top: var(--mobile-margin-top);
+  }
+
+  .placement-offers__carousel-frame {
+    min-height: 19rem;
+  }
+
   .placement-offers > .container {
     width: 100%;
     margin-inline: 0;
@@ -122,23 +201,30 @@
   }
 
   .placement-offers__departments {
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .placement-offers__departments::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-content: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    padding: 0.5rem;
   }
 
   .placement-offers__department {
-    flex: 0 0 4.5rem;
+    width: 100%;
+    max-width: 4.5rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .placement-offers__carousel-controls {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placement-offers__carousel-track {
+    transition: none;
   }
 }
 @media (max-width: 37.5rem) {
