@@ -279,11 +279,20 @@
 
   .enquiry-form__captcha {
     min-height: 5rem;
+    min-width: 0;
+    overflow: hidden;
     padding: 0;
   }
 
   .enquiry-form__submit {
     padding: 0.7rem 1rem;
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .enquiry-form__captcha > div {
+    transform: scale(0.75);
+    transform-origin: left center;
   }
 }
