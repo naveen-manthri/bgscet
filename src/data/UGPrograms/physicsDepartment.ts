@@ -6,6 +6,7 @@ import hodImage from "../../assets/images/Physicsdepartment/ambhika-phy.jpg";
 import vinodKumar from "../../assets/images/Physicsdepartment/vinod-phy.jpg";
 
 import type { UGDepartmentData } from "../../types/ugprograms";
+import { physicsFacultyProfiles } from "./facultyProfileData/physicsFacProfiles";
 
 const physicsDepartment: UGDepartmentData = {
   slug: "physics",
@@ -20,9 +21,9 @@ const physicsDepartment: UGDepartmentData = {
   hodMessage: {
     title: "HOD’s Message",
     image: hodImage,
-    name: "Dr. Ambika A. V",
-    designation: ["Professor and Head of the Department"],
-    description: "Dr. Ambika A. V. is heading the department. She completed her Bachelor of Science, Master of Science from Kuvempu University & Ph.D. from Visvesvaraya Technological University (VTU) in Physics. Specialization in the field of Nanomaterials, Liquid Crystal, Nanocomposites. She has 12 years of teaching experience in Engineering Colleges. She has published 10+ papers in the journal and 20+ in the conference. She got the First Rank in the B.Sc in the year 2009.",
+    name: "Dr. Ambika A V",
+    designation: ["Assistant Professor & HOD"],
+    description: "Dr. Ambika A V is the Assistant Professor and Head of the Department of Physics. She holds a PhD and has 5.5 years of experience. Her areas of interest include nanomaterials and liquid crystals, and she teaches Applied Physics.",
   },
   labSection: {
     image: labImage,
@@ -36,9 +37,10 @@ const physicsDepartment: UGDepartmentData = {
     mission: { title: "Mission", points: ["Training students with the concepts of lasers, quantum mechanics, quantum computing and electrical conductivity to apply in Information Technology.", "Encouraging students to take up innovative ideas in applied Physics with practical knowledge.", "Inculcating students with a systematic and research approach on interactive simulations."] },
   },
   facultyMembers: [
-    { id: 1, image: hodImage, name: "Dr. Ambika A V", designation: "Assistant Professor & HOD" },
+    { id: 1, image: hodImage, name: "Dr. Ambika A V", designation: "Assistant Professor & HOD", profileId: "dr-ambika-a-v" },
     { id: 2, image: vinodKumar, name: "Dr. Vinod Kumar S", designation: "Assistant Professor" },
   ],
+  facultyProfiles: physicsFacultyProfiles,
   technicalFacultyMembers: [],
   achievementData: { title: "Achievements", achievements: [] },
   eventsData: { title: "Events", newsletterTitle: "Newsletter", events: [], newsletters: [] },

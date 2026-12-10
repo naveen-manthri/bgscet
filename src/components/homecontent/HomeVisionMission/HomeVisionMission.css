@@ -110,6 +110,15 @@
     padding-bottom: var(--mobile-margin-top);
     padding-top: var(--mobile-margin-top);
   }
+
+  .home-vision-mission__content {
+    grid-row: 1;
+  }
+
+  .home-vision-mission .image-container-vision-mission {
+    grid-row: 2;
+  }
+
   .home-vision-mission__content h2 {
      font-size: var(--mobile-department-title-medium-font);
      margin-bottom:  var(--heading-underline-margin-bottom);

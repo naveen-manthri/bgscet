@@ -3,6 +3,7 @@ import careerImage from "../../assets/images/csedepartment/career-opportunities.
 
 import csdBannerImage from "../../assets/images/csddepartment/csd-banner.png";
 import csdBannerImage1 from "../../assets/images/csddepartment/csd-banner1.jpg";
+import { csdFacultyProfiles } from "./facultyProfileData/csdFacProfiles";
 import trishaS from "../../assets/images/csddepartment/csdFaculty/thrisha-csd.jpg";
 import sushma from "../../assets/images/csddepartment/csdFaculty/sushma-csd.jpg";
 import apoorva from "../../assets/images/csddepartment/csdFaculty/apoorva-csd.jpg";
@@ -97,11 +98,11 @@ The Department focusses on students to acquire skills in programming languages, 
 export const aboutDepartment: AboutDepartment = {
   title: "About CSD",
 
-  description: `The department of Computer Science and Design is established during the academic year 2022-23 with an intake of 60. Computer Science and Design is in high demand across the globe in the current era. The students will have the ability to design creative solutions in areas such as animation, AI powered gaming, virtual reality and augmented reality etc. This graduation programme combines core design courses with solid programming underpinnings. This programme prepares students for a variety of careers in disciplines such as entertainment, arts, games, digital analytics, mobile application development, web/product design, cyber security, multimedia, and other interactive industries around the world. The first year of study is identical to all engineering branches, and the remaining years of study comprise core subjects and its electives.
+  description: `The Department of Computer Science and Design was established in the academic year 2022–23 with an intake of 60. The programme combines core design courses with a strong foundation in programming. Students develop creative solutions in areas such as animation, AI-powered gaming, virtual reality and augmented reality. Career fields include entertainment, digital analytics, mobile application development, web and product design, cyber security, multimedia and other interactive industries. The first year is common to all engineering branches; later years cover core CSD subjects and electives.
 
-CSD is the branch of Computer Science, aims to develop graduates that are not only well versed with computing approaches, tools, and technologies but are also experienced with Design approaches and new Media technologies and uses. The program has a small set of core courses in CS and Design, and many electives which can be taken from CS as well as Design and Digital Media. It uses in every aspect of life with the importance of Interactive Design and Methods.
+CSD aims to develop graduates who are skilled in computing approaches, tools and technologies, and experienced in design approaches and new media technologies. The programme combines core courses in computer science and design with electives in computer science, design and digital media, emphasizing interactive design and methods.
 
-The program will prepare students to work in the IT industry as well as the digital media industry like gaming, animation, virtual/augmented reality, etc. The program will also allow students, who want to pursue higher studies, to take up higher studies in CS/IT or Design.`
+The four-year BE programme prepares students for the IT and digital media industries, including gaming, animation and virtual/augmented reality, and supports higher studies in CS/IT or Design. Focus areas include Object Oriented Modeling and Design, Computer Graphics, Data Visualization, Image Processing, Spatial Computing, Mobile Computing, Information Retrieval, Computer Vision, Machine Learning, GPU Computing and Design Patterns.`
 };
 
 
@@ -114,10 +115,18 @@ export const careerOpportunities: CareerOpportunities = {
 
   opportunities: [
     "Design Engineer",
-  "UX Designer",
-  "Graphics Designer",
-  "Computer Scientist",
-  "Systems Architect",
+    "UX Designer",
+    "Graphics Designer",
+    "Computer Scientist",
+    "Systems Architect",
+    "Software Engineer",
+    "Games Developer",
+    "3D Programmer",
+    "Web Developer",
+    "Cyber-Security Consultant",
+    "Data Engineer",
+    "Machine Learning Engineer",
+    "Mobile Application Developer",
   ],
 };
 
@@ -142,9 +151,9 @@ export const visionMission: DepartmentVisionMission = {
     title: "Mission",
 
     points: [
-      "M1: To formulate intellectual, professional and ethical graduates, proficient of meeting challenges in the field of Computer Science and Design through effective teaching learning process.",
-      "M2: To develop a knowledgeable individual for a dynamic industrial scenario.",
-        "M3: To inculcate research, entrepreneurial skills and human values in order to cater the needs of the society.",
+      "M1: To formulate intellectual, professional and ethical graduates proficient in meeting challenges in Computer Science and Design through an effective teaching-learning process.",
+      "M2: To develop knowledgeable individuals for a dynamic industrial scenario.",
+      "M3: To inculcate research and entrepreneurial skills, along with human values, to cater to society's needs.",
     ],
   },
 };
@@ -156,18 +165,21 @@ export const facultyMembers: FacultyMember[] = [
   image: hod,
   name: "Dr. Madhu Patil",
   designation: "Professor and HOD",
+  profileId: "dr-madhu-patil",
 },
 {
   id: 2,
   image: drChandrakalaHL,
   name: "Dr. Chandrakala H L",
   designation: "Associate Professor",
+  profileId: "dr-chandrakala-h-l",
 },
 {
   id: 3,
   image: nagarajKalligud,
   name: "Prof. Nagaraj B Kalligudd",
   designation: "Assistant Professor",
+  profileId: "nagaraj-b-kalligudd",
 },
 // {
 //   id: 4,
@@ -186,24 +198,28 @@ export const facultyMembers: FacultyMember[] = [
   image: aishwaryaS,
   name: "Prof. Aishwarya.S",
   designation: "Assistant Professor",
+  profileId: "aishwarya-s",
 },
 {
   id: 5,
   image: trishaS,
   name: "Prof. Trisha S",
   designation: "Assistant Professor",
+  profileId: "trisha-s",
 },
 {
   id : 6,
   image : sushma,
   name: "Prof. Sushma R",
   designation : "Assistant Professor",
+  profileId: "sushma-r",
 },
 {
   id : 7,
   image : apoorva,
   name: "Prof. Apoorva I S",
   designation : "Assistant Professor",
+  profileId: "apoorva-i-s",
 },
 ];
 
@@ -213,6 +229,7 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image: kavya,
     name: "KAVYA R",
     designation: "Programmer",
+    profileId: "kavya-r",
   },
 
   {
@@ -220,6 +237,7 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image: chethanKumar,
     name: "Chethan Kumar N K",
     designation: "Computer Operator",
+    profileId: "chethan-kumar-n-k",
   },
 ];
 
@@ -409,6 +427,7 @@ const csdDepartment: UGDepartmentData = {
   infrastructureFaculty,
   visionMission,
   facultyMembers,
+  facultyProfiles: csdFacultyProfiles,
   technicalFacultyMembers,
   achievementData,
   eventsData: csdEventsData,

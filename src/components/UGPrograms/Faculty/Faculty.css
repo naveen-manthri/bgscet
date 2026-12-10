@@ -71,27 +71,40 @@
 }
 
 .department-faculty__profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, clamp(7.5rem, 48cqi, 12rem));
+  min-height: clamp(2.5rem, 4vw, 3.15rem);
+  max-width: 100%;
   margin-top: 0.85rem;
-  padding: 0.55rem 1.1rem;
+  padding: clamp(0.5rem, 1.5cqi, 0.75rem) clamp(0.75rem, 3cqi, 1.1rem);
   border: 0;
   border-radius: 0.35rem;
   background: var(--primary);
   color: #fff;
   font: inherit;
+  font-size: clamp(0.85rem, 0.75rem + 0.35vw, 1rem);
   font-weight: var(--fw-bold);
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .department-faculty__profile-button:hover {
-  background: var(--primary-deep);
+  background: var(--secondary);
 }
 
 .faculty-profile-modal {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1400;
   overflow-y: auto;
-  padding: 4.5rem 0 2rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 5rem 0 calc(2rem + env(safe-area-inset-bottom));
   background: rgb(0 0 0 / 70%);
 }
 
@@ -101,18 +114,36 @@
 }
 
 .faculty-profile-modal__close {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  z-index: 1001;
-  padding: 0.55rem 1rem;
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  z-index: 1401;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
   border: 0;
-  border-radius: 0.35rem;
+  border-radius: 999px;
   background: #fff;
   color: #202020;
   font: inherit;
   font-weight: var(--fw-bold);
   cursor: pointer;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 22%);
+  touch-action: manipulation;
+}
+
+.faculty-profile-modal__close span:last-child {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.faculty-profile-modal__close:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
 }
 .TechnicalFaculty{
   margin-top: var(--primary-margin-top);
@@ -143,6 +174,12 @@
 }
 
 @media (max-width: 48rem) {
+  .department-faculty__profile-button {
+    font-size: var(--button-text);
+    min-height: 2rem;
+    padding-block: 0.4rem;
+  }
+
   .department-faculty {
     padding: var(--mobile-padding);
     margin-top: var(--mobile-margin-top);
@@ -178,6 +215,7 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
+
 }
 
 @media (min-width: 601px) and (max-width: 48rem) {

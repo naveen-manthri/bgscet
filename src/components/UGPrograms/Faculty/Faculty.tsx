@@ -1,5 +1,6 @@
 import "./Faculty.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import FacultyCards from "./FacultyCards/FacultyCards";
 import FacultyProfile from "../../FacultyProfile/FacultyProfile";
@@ -15,19 +16,27 @@ interface FacultyProps {
 
 const Faculty = ({ data, title = "Faculty", profiles }: FacultyProps) => {
   const [selectedProfile, setSelectedProfile] = useState<FacultyProfileData | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!selectedProfile) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelectedProfile(null);
     };
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus({ preventScroll: true });
     };
   }, [selectedProfile]);
 
@@ -40,14 +49,29 @@ const Faculty = ({ data, title = "Faculty", profiles }: FacultyProps) => {
   return (
     <section className="department-faculty mobile-margin-top mobile-padding">
       <FacultyCards data={data} title={title} onProfileSelect={profiles ? openProfile : undefined}  />
-      {selectedProfile && (
-        <div className="faculty-profile-modal"  role="dialog" aria-modal="true"  aria-label={`${selectedProfile.name} profile`} onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProfile(null);  }} >
-          <button type="button" className="faculty-profile-modal__close" aria-label="Close faculty profile" onClick={() => setSelectedProfile(null)} >
-            Close
+      {selectedProfile && createPortal(
+        <div
+          className="faculty-profile-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedProfile.name} profile`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedProfile(null);
+          }}
+        >
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="faculty-profile-modal__close"
+            aria-label="Close faculty profile"
+            onClick={() => setSelectedProfile(null)}
+          >
+            <span>Close profile</span>
+            <span aria-hidden="true">×</span>
           </button>
           <FacultyProfile faculty={selectedProfile} />
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   );
