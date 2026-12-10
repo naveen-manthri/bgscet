@@ -4,6 +4,7 @@ import hodImage from "../../assets/images/mechanicalEngg/nithin-mech.jpg";
 import channaImage from "../../assets/images/mechanicalEngg/chennakeshava-mech.jpg";
 import tejasImage from "../../assets/images/mechanicalEngg/keshav-mech.jpg";
 import type { UGDepartmentData } from "../../types/ugprograms";
+import mechanicalFacultyProfiles from "./facultyProfileData/mechanicalFacProfiles";
 
 const mechanicalDepartment: UGDepartmentData = {
   slug: "mech",
@@ -54,10 +55,11 @@ const mechanicalDepartment: UGDepartmentData = {
     },
   },
   facultyMembers: [
-    { id: 1, image: hodImage, name: "Dr. Nithin H S", designation: "Associate Professor & Head" },
-    { id: 2, image: channaImage, name: "Dr. Channa Keshava Naik N", designation: "Assistant Professor" },
-    { id: 3, image: tejasImage, name: "Prof. Tejas K S", designation: "Assistant Professor" },
+    { id: 1, image: hodImage, name: "Dr. Nithin H S", designation: "Associate Professor & Head", profileId: "dr-nithin-h-s" },
+    { id: 2, image: channaImage, name: "Dr. Channa Keshava Naik N", designation: "Assistant Professor", profileId: "dr-channa-keshava-naik-n" },
+    { id: 3, image: tejasImage, name: "Prof. Tejas K S", designation: "Assistant Professor", profileId: "mr-tejas-k-s" },
   ],
+  facultyProfiles: mechanicalFacultyProfiles,
   technicalFacultyMembers: [],
   achievementData: { title: "Achievements", achievements: [] },
   eventsData: { title: "Events", newsletterTitle: "Newsletter", events: [], newsletters: [] },

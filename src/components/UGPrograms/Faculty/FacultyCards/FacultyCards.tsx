@@ -5,9 +5,10 @@ import type { FacultyMember } from "../../../../types/ugprograms";
 interface FacultyCardsProps {
   data: FacultyMember[];
   title: string;
+  onProfileSelect?: (faculty: FacultyMember) => void;
 }
 
-const FacultyCards = ({ data, title }: FacultyCardsProps) => (
+const FacultyCards = ({ data, title, onProfileSelect }: FacultyCardsProps) => (
   <>
     <DepartmentSectionHeading title={title} className="department-section-heading--medium" />
     <div className="department-faculty__grid">
@@ -17,6 +18,11 @@ const FacultyCards = ({ data, title }: FacultyCardsProps) => (
           <div className="department-faculty__info">
             <h3 className="department-faculty__name">{faculty.name}</h3>
             <p className="department-faculty__designation">{faculty.designation}</p>
+            {faculty.profileId && onProfileSelect && (
+              <button type="button"  className="department-faculty__profile-button" onClick={() => onProfileSelect(faculty)} >
+                Profile
+              </button>
+            )}
           </div>
         </article>
       ))}

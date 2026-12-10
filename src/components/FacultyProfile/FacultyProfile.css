@@ -92,16 +92,57 @@
 
 .faculty-profile__links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
+  flex-direction: column;
+  gap: 0.75rem;
   min-width: 0;
 }
 
-.faculty-profile__links a {
+.faculty-profile__link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.faculty-profile__link-label {
   color: var(--primary-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.faculty-profile__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.faculty-profile__icon:hover {
+  transform: translateY(-1px);
+}
+
+.faculty-profile__icon--googleScholar {
+  background: #4285f4;
+}
+
+.faculty-profile__icon--orcid {
+  background: #a6ce39;
+}
+
+.faculty-profile__icon--linkedIn {
+  background: #0a66c2;
+}
+
+.faculty-profile__icon--scopus {
+  background: #e9711c;
 }
 
 .faculty-profile__links a:focus-visible {

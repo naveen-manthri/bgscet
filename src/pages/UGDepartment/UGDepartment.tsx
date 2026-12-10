@@ -37,8 +37,8 @@ const UGDepartment = ({ data }: UGDepartmentProps) => {
       case "faculty":
         return (
           <>
-            <Faculty data={data.facultyMembers} />
-            <TechnicalFaculty data={data.technicalFacultyMembers} />
+            <Faculty data={data.facultyMembers} profiles={data.facultyProfiles} />
+            <TechnicalFaculty data={data.technicalFacultyMembers} profiles={data.facultyProfiles} />
           </>
         );
       case "achievements":
@@ -80,7 +80,7 @@ const UGDepartment = ({ data }: UGDepartmentProps) => {
             <Statistics />
             <div id="department-vision"><VisionMission data={data.visionMission} columns /></div>
             {data.labSection && data.labPlacement === "afterVision" ? <div id="department-about"><LabSection data={data.labSection} /></div> : null}
-            <div id="department-faculty"><Faculty data={data.facultyMembers} />{data.instructorMembers?.length ? <TechnicalFaculty data={data.instructorMembers} title="Instructor" /> : null}</div>
+            <div id="department-faculty"><Faculty data={data.facultyMembers} profiles={data.facultyProfiles} />{data.instructorMembers?.length ? <TechnicalFaculty data={data.instructorMembers} title="Instructor" profiles={data.facultyProfiles} /> : null}</div>
           </div>
         ) : (
           <div className="ug-department__tab-content">{renderActiveTab()}</div>

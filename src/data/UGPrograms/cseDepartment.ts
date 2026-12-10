@@ -55,6 +55,7 @@ import quatum from "../../assets/images/csedepartment/CSE-EVENTS/quantumComputin
 import gttc from "../../assets/images/csedepartment/CSE-EVENTS/gttc.jpeg";
 import latex from "../../assets/images/csedepartment/CSE-EVENTS/latex.jpeg";
 import aiNative from "../../assets/images/csedepartment/CSE-EVENTS/aiNative-software.jpeg";
+import cseFacultyProfiles from "./facultyProfileData/cseFacProfiles";
 
 import sahana from "../../assets/images/csedepartment/cseTechFaculty/sahana-CSE.jpeg";
 // import pooja from "../../assets/images/csedepartment/cseTechFaculty/Pooja-CSE.jpg";
@@ -189,12 +190,14 @@ export const facultyMembers: FacultyMember[] = [
     image: DrKiran,
     name: "Dr. Kiran P",
     designation: "Principal and Professor",
+    profileId: "dr-kiran-p",
   },
   {
     id: 2,
     image: DRraviKumar,
     name: "Dr. Ravikumar GK",
     designation: "President",
+    profileId: "dr-ravikumar-gk",
   },
 
   {
@@ -202,12 +205,14 @@ export const facultyMembers: FacultyMember[] = [
     image: hodImage,
     name: "Dr. Manjula G",
     designation: "Professor and HOD",
+    profileId: "dr-manjula-g",
   },
   {
     id: 4,
     image: mrsVedha,
     name: "Prof. Vedha.C",
     designation: "Assistant Professor",
+    profileId: "mrs-vedha-c",
   },
 
   {
@@ -215,12 +220,14 @@ export const facultyMembers: FacultyMember[] = [
     image: mrChethanHV,
     name: "Prof. Chethan H V",
     designation: "Assistant Professor",
+    profileId: "mr-chethan-h-v",
   },
   {
     id: 6,
     image: drVaniV,
     name: "Dr. Vani V",
     designation: "Associate Professor",
+    profileId: "dr-vani-v",
   },
 
   {
@@ -228,12 +235,14 @@ export const facultyMembers: FacultyMember[] = [
     image: mrSatishG,
     name: "Dr. SATHISHA G",
     designation: "Associate Professor",
+    profileId: "mr-sathisha-g",
   },
   {
     id: 8,
     image: mrsAshaSN,
     name: "Prof. Asha S N",
     designation: "Assistant Professor",
+    profileId: "mrs-asha-s-n",
   },
 
   // {
@@ -254,36 +263,42 @@ export const facultyMembers: FacultyMember[] = [
     image: sumanthCGowda,
     name: "Prof. Sumanth C Gowda",
     designation: "Assistant Professor",
+    profileId: "prof-sumanth-c-gowda",
   },
   {
     id: 10,
     image: likhithaShree,
     name: "Prof. Likhithashree M K",
     designation: "Assistant Professor",
+    profileId: "prof-likhithashree-m-k",
   },
   {
     id: 11,
     image: ashwiniS,
     name: "Prof. Ashwini S",
     designation: "Assistant Professor",
+    profileId: "prof-ashwini-s",
   },
   {
     id: 12,
     image: ashwiniThilak,
     name: "Prof. Ashwini S Thilak",
     designation: "Assistant Professor",
+    profileId: "prof-ashwini-s-thilak",
   },
   {
     id: 13,
     image: gowriShree,
     name: "Prof. Gowrishree D",
     designation: "Assistant Professor",
+    profileId: "prof-gowrishree-d",
   },
   {
     id: 14,
     image: sanjitha,
     name: "Prof. Sanjitha S",
     designation: "Assistant Professor",
+    profileId: "prof-sanjitha-s",
   },
 ];
 
@@ -307,30 +322,35 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image: vinayak,
     name: "Vinayak P H",
     designation: "System Administrator",
+    profileId: "vinayak-p-h",
   },
   {
     id: 2,
     image: supriya,
     name: "SUPRIYA M S",
     designation: "Programmer",
+    profileId: "supriya-m-s",
   },
   {
     id: 3,
     image: ankitha,
     name: "Ankitha More B",
     designation: "Programmer",
+    profileId: "ankitha-more-b",
   },
   {
     id: 4,
     image: sahana,
     name: "Sahana S Gatti",
-    designation: "Programmer",
+    designation: "Lab Instructor",
+    profileId: "sahana-s-gatti",
   },
   {
     id: 5,
     image: bhoomika,
     name: "Bhoomika",
     designation: "Programmer",
+    profileId: "bhoomika",
   },
   
   {
@@ -591,6 +611,7 @@ const cseDepartment: UGDepartmentData = {
   infrastructureFaculty,
   visionMission,
   facultyMembers,
+  facultyProfiles: cseFacultyProfiles,
   technicalFacultyMembers,
   achievementData,
   eventsData: cseEventsData,

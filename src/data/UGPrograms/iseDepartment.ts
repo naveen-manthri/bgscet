@@ -31,6 +31,7 @@ import gttc from "../../assets/images/isedepartment/EVENTS/gttc.jpeg";
 import aiGithub from "../../assets/images/isedepartment/EVENTS/aiGithub.jpeg";
 import bigData from "../../assets/images/isedepartment/EVENTS/bigData.jpeg";
 import mamatha from "../../assets/images/isedepartment/iseTechFaculty/mamatha-ise.jpg";
+import iseFacultyProfiles from "./facultyProfileData/iseFacProfiles";
 
 
 import type {
@@ -167,6 +168,7 @@ export const facultyMembers: FacultyMember[] = [
     image: hod,
     name: "Dr Chaitra Naveen",
     designation: "Professor and HOD",
+    profileId: "dr-chaitra-naveen",
   },
 
   {
@@ -174,18 +176,21 @@ export const facultyMembers: FacultyMember[] = [
   image: anoopNPrasad,
   name: "Prof. Anoop N Prasad",
   designation: "Assistant Professor",
+  profileId: "prof-anoop-n-prasad",
 },
 {
   id: 3,
   image: mrsHemalathaKN,
   name: "Prof. Hemalatha K N",
   designation: "Assistant Professor",
+  profileId: "prof-hemalatha-k-n",
 },
 {
   id: 4,
   image: jyothiR,
   name: "Prof. Jyothi R",
   designation: "Assistant Professor",
+  profileId: "prof-jyothi-r",
 },
 {
   id: 5,
@@ -204,12 +209,14 @@ export const facultyMembers: FacultyMember[] = [
   image: sushmitaNS,
   name: "Prof. SUSHMITA N S",
   designation: "Assistant Professor",
+  profileId: "prof-sushmita-n-s",
 },
 {
   id:8,
   image: sheshan,
   name: "Prof. Sheshan S Maniyur",
   designation: "Assistant Professor",
+  profileId: "prof-sheshan-s-maniyur",
 },
 ];
 
@@ -228,12 +235,14 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image:Arpitha,
     name: "Arpitha N D",
     designation: "Lab Instructor",
+    profileId: "arpitha-n-d",
   },
   {
     id: 3,
     image: mamatha,
     name: "L Mamatha",
     designation: "Programmer",
+    profileId: "l-mamatha",
   },
 ];
 
@@ -390,6 +399,7 @@ const iseDepartment: UGDepartmentData = {
   infrastructureFaculty,
   visionMission,
   facultyMembers,
+  facultyProfiles: iseFacultyProfiles,
   technicalFacultyMembers,
   achievementData,
   eventsData: iseEventsData,

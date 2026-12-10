@@ -1,4 +1,6 @@
 import "./FacultyProfile.css";
+import { FaGoogleScholar, FaLinkedinIn } from "react-icons/fa6";
+import { SiOrcid, SiScopus } from "react-icons/si";
 import type { FacultyProfileProps } from "./types";
 
 type Detail = { label: string; value?: string | string[] };
@@ -57,7 +59,29 @@ function ProfileLink({ label, value, kind }: { label: string; value?: string; ki
         : kind === "orcid"
           ? `https://orcid.org/${normalized.replace(/^orcid\.org\//i, "")}`
           : `https://www.linkedin.com/in/${normalized.replace(/^@/, "")}`;
-  return <a href={href} target="_blank" rel="noreferrer" aria-label={`${label}: ${normalized}`}>{normalized}</a>;
+  const icon = kind === "googleScholar"
+    ? <FaGoogleScholar aria-hidden="true" />
+    : kind === "scopus"
+      ? <SiScopus aria-hidden="true" />
+      : kind === "orcid"
+        ? <SiOrcid aria-hidden="true" />
+        : <FaLinkedinIn aria-hidden="true" />;
+
+  return (
+    <div className="faculty-profile__link">
+      <span className="faculty-profile__link-label">{label}</span>
+      <a
+        className={`faculty-profile__icon faculty-profile__icon--${kind}`}
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${label}: ${normalized}`}
+        title={normalized}
+      >
+        {icon}
+      </a>
+    </div>
+  );
 }
 
 export default function FacultyProfile({ faculty }: FacultyProfileProps) {
@@ -99,10 +123,10 @@ export default function FacultyProfile({ faculty }: FacultyProfileProps) {
         {hasProfiles && (
           <ProfileSection title="Academic Profiles" hasContent={hasProfiles}>
             <nav className="faculty-profile__links" aria-label={`${faculty.name} academic profiles`}>
-              <ProfileLink label="Google Scholar" kind="googleScholar" value={profiles?.googleScholar} />
-              <ProfileLink label="Scopus" kind="scopus" value={profiles?.scopus} />
-              <ProfileLink label="ORCID" kind="orcid" value={profiles?.orcid} />
-              <ProfileLink label="LinkedIn" kind="linkedIn" value={profiles?.linkedIn} />
+              <ProfileLink label="GOOGLE SCHOLAR ID:" kind="googleScholar" value={profiles?.googleScholar} />
+              <ProfileLink label="SCOPUS ID:" kind="scopus" value={profiles?.scopus} />
+              <ProfileLink label="ORCID ID:" kind="orcid" value={profiles?.orcid} />
+              <ProfileLink label="LINKEDIN PROFILE:" kind="linkedIn" value={profiles?.linkedIn} />
             </nav>
           </ProfileSection>
         )}

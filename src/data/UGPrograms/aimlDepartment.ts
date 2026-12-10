@@ -41,6 +41,7 @@ import akshata from "../../assets/images/aimldepartment/AIML-TECHFACULTY/Akshata
 import ranjitha from "../../assets/images/aimldepartment/AIML-TECHFACULTY/ranjitha_sbgscet.jpg";
 import rithika from "../../assets/images/aimldepartment/AIML-TECHFACULTY/Rithika.jpg";
 import harshitha from "../../assets/images/aimldepartment/AIML-TECHFACULTY/Harshitha-AIML.jpg";
+import aimlFacultyProfiles from "./facultyProfileData/aimlFacProfiles";
 
 import type {
   DepartmentTab,
@@ -169,6 +170,7 @@ export const facultyMembers: FacultyMember[] = [
     image: hod,
     name: "Dr. Jalaja G",
     designation: "Professor and HOD",
+    profileId: "dr-jalaja-g",
   },
 
   {
@@ -176,12 +178,14 @@ export const facultyMembers: FacultyMember[] = [
   image: msVandanaSSardar,
   name: "Prof. Vandana S Sardar",
   designation: "Assistant Professor",
+  profileId: "vandana-s-sardar",
 },
 {
   id: 3,
   image: drManjulaL,
   name: "Dr. Manjula L",
   designation: "Associate Professor",
+  profileId: "dr-manjula-l",
 },
 
 {
@@ -189,6 +193,7 @@ export const facultyMembers: FacultyMember[] = [
   image: pratyakshaS,
   name: "Prof. Pratyaksha S",
   designation: "Assistant Professor",
+  profileId: "pratyaksha-s",
 },
 
 {
@@ -196,30 +201,35 @@ export const facultyMembers: FacultyMember[] = [
   image: laxmi,
   name: "Prof. Laxmi",
   designation: "Assistant Professor",
+  profileId: "laxmi",
 },
 {
   id : 6,
   image :hemadarshi ,
   name : "Prof. Hemadarshini M P",
   designation : "Assistant Professor",
+  profileId: "hemadarshini-m-p",
 },
 {
   id : 7,
   image :narendra ,
   name : "Dr.NARENDRA KUMAR",
   designation : "Professor",
+  profileId: "dr-narendra-kumar",
 },
 {
   id : 8,
   image :lakshmi ,
   name : "Prof. Lakshmi. G",
-  designation : "Professor",
+  designation : "Assistant Professor",
+  profileId: "lakshmi-g",
 },
 {
   id : 9,
   image :ravikiran ,
   name : "Dr.Ravikiran H K",
   designation : "Professor",
+  profileId: "dr-ravikiran-h-k",
 },
 ];
 
@@ -231,30 +241,35 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image: harshitha,
     name: "Ms Harshitha",
     designation: "Programmer",
+    profileId: "harshitha",
   },
   {
     id: 2,
     image: ranjitha,
     name: "Ranjitha S",
     designation: "Programmer",
+    profileId: "ranjitha-s",
   },
   {
     id: 3,
     image: rithika,
     name: "Rithika C K",
     designation: "Programmer",
+    profileId: "rithika-c-k",
   },
   {
     id: 4,
     image: akshata,
     name: "Akshata S Aiholli",
     designation: "Programmer",
+    profileId: "akshata-s-aiholli",
   },
   {
     id: 5,
     image: monica,
     name: "Monica S",
     designation: "Programmer",
+    profileId: "monica-s",
   },
 ];
 
@@ -438,6 +453,7 @@ const aimlDepartment: UGDepartmentData = {
   infrastructureFaculty,
   visionMission,
   facultyMembers,
+  facultyProfiles: aimlFacultyProfiles,
   technicalFacultyMembers,
   achievementData,
   eventsData: aimlEventsData,

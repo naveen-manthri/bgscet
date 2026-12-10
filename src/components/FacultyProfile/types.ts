@@ -11,6 +11,7 @@ export interface FacultyPatents {
 }
 
 export interface FacultyProfileData {
+  id?: string;
   name: string;
   designation: string;
   image: string;

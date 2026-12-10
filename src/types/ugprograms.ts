@@ -1,3 +1,5 @@
+import type { FacultyProfileData } from "../components/FacultyProfile/types";
+
 export interface DepartmentTab {
   id: string;
   label: string;
@@ -59,6 +61,7 @@ export interface FacultyMember {
   image: string;
   name: string;
   designation: string;
+  profileId?: string;
 }
 
 export interface AchievementItem {
@@ -106,6 +109,7 @@ export interface UGDepartmentData {
   infrastructureFaculty: InfrastructureFaculty;
   visionMission: DepartmentVisionMission;
   facultyMembers: FacultyMember[];
+  facultyProfiles?: FacultyProfileData[];
   technicalFacultyMembers: FacultyMember[];
   instructorMembers?: FacultyMember[];
   achievementData: AchievementSectionData;

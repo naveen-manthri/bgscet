@@ -43,6 +43,7 @@ import kabbadiImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/
 import relayImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/relay-Competition.png";
 import janaPadaImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/Jana-Pada-Group-Dance.png";
 import groupDanceImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/Group-Dance-Competition.png";
+import aidsFacultyProfiles from "./facultyProfileData/aidsFacProfiles";
 import rangoliEventManiaImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/Rangoli-Competition-1st-eventmania.png";
 import debateEventManiaImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/Debate-Competition-event-mania.png";
 import soloWesternDanceImage from "../../assets/images/aidsdepartment/AI-DS-ACHIEVEMENTS/Solo-Western-Dance-Compt-1.png";
@@ -190,48 +191,56 @@ export const facultyMembers: FacultyMember[] = [
     image: hod,
     name: "Dr.Parvathi C",
     designation: "Professor and HOD",
+    profileId: "dr-parvathi-c",
   },
 {
   id: 2,
   image: mrsMamatha,
   name: "Prof. Mamatha Jadhav V",
   designation: "Assistant Professor",
+  profileId: "mamatha-jadhav-v",
 },
 {
   id: 3,
   image: sindhuG,
   name: "Prof. SINDHU.G",
   designation: "Assistant Professor",
+  profileId: "sindhu-g",
 },
 {
   id: 4,
   image: sushmaM,
   name: "Prof. SUSHMA M",
   designation: "Assistant Professor",
+  profileId: "sushma-m",
 },
 {
   id: 5,
   image: manjunathaEC,
   name: "Prof. MANJUNATHA E C",
   designation: "Assistant Professor",
+  profileId: "manjunatha-e-c",
 },
 {
   id: 6,
   image: drChandiniAG,
   name: "Dr. Chandini A G",
   designation: "Assistant Professor",
+  profileId: "dr-chandini-a-g",
 },
 {
   id: 7,
   image: ashwiniR,
   name: "Prof. ASHWINI R",
   designation: "Assistant Professor",
+  profileId: "ashwini-r",
 },
 {
   id: 8,
   image: padma,
   name: "Prof. Padma K Ramakrishna",
   designation: "Assistant Professor",
+  profileId: "padma-karekere-ramakrishna",
 },
 ];
 
@@ -242,6 +251,7 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image: sindu,
     name: "Ms Sindhu",
     designation: "Programmer",
+    profileId: "ms-sindhu",
   },
 
   {
@@ -249,6 +259,7 @@ export const technicalFacultyMembers: FacultyMember[] = [
     image: niveditha,
     name: "Niveditha P R",
     designation: "SDC",
+    profileId: "niveditha-p-r",
   },
 ];
 
@@ -525,6 +536,7 @@ const aidsDepartment: UGDepartmentData = {
   infrastructureFaculty,
   visionMission,
   facultyMembers,
+  facultyProfiles: aidsFacultyProfiles,
   technicalFacultyMembers,
   achievementData,
   eventsData: aidsEventsData,
