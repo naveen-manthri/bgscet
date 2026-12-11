@@ -172,7 +172,14 @@ const EnquiryForm: React.FC<EnquiryFormProps> = (props) => {
 
       <form className="enquiry-form__form flex flex-column" action={FORMSUBMIT_ENDPOINT} method="POST" onSubmit={handleEnquirySubmit}>
         <FormSubmitFields formName="Enquiry Form" />
-        <input ref={firstInputRef} className="enquiry-form__input" type="text" name="name" placeholder="Name" value={formData.name} onChange={handleInputChange} required />
+        {props.variant === "inline" && props.showLastName ? (
+          <div className="enquiry-form__name-row">
+            <input ref={firstInputRef} className="enquiry-form__input" type="text" name="name" placeholder="First Name" value={formData.name} onChange={handleInputChange} required />
+            <input className="enquiry-form__input" type="text" name="lastName" placeholder="Last Name" value={formData.lastName} onChange={handleInputChange} required />
+          </div>
+        ) : (
+          <input ref={firstInputRef} className="enquiry-form__input" type="text" name="name" placeholder="Name" value={formData.name} onChange={handleInputChange} required />
+        )}
         <input className="enquiry-form__input" type="tel" name="mobile" placeholder="Mobile Number" value={formData.mobile} onChange={handleInputChange} required />
         <input className="enquiry-form__input" type="email" name="email" placeholder="Email ID" value={formData.email} onChange={handleInputChange} required />
         <select className="enquiry-form__input" name="course" value={formData.course} onChange={handleInputChange} required>

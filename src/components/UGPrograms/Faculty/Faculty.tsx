@@ -50,22 +50,11 @@ const Faculty = ({ data, title = "Faculty", profiles }: FacultyProps) => {
     <section className="department-faculty mobile-margin-top mobile-padding">
       <FacultyCards data={data} title={title} onProfileSelect={profiles ? openProfile : undefined}  />
       {selectedProfile && createPortal(
-        <div
-          className="faculty-profile-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedProfile.name} profile`}
+        <div className="faculty-profile-modal" role="dialog" aria-modal="true" aria-label={`${selectedProfile.name} profile`}
           onClick={(event) => {
             if (event.target === event.currentTarget) setSelectedProfile(null);
-          }}
-        >
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="faculty-profile-modal__close"
-            aria-label="Close faculty profile"
-            onClick={() => setSelectedProfile(null)}
-          >
+          }} >
+          <button ref={closeButtonRef} type="button" className="faculty-profile-modal__close" aria-label="Close faculty profile" onClick={() => setSelectedProfile(null)} >
             <span>Close profile</span>
             <span aria-hidden="true">×</span>
           </button>

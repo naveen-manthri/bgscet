@@ -184,3 +184,21 @@
     padding: 0.9rem;
   }
 }
+
+@media (max-width: 48rem) {
+  .faculty-profile__identity h1 {
+    font-size: var(--mobile-department-title-medium-font);
+  }
+
+  .faculty-profile__section h2 {
+    font-size: var(--mobile-department-title-medium-font);
+  }
+
+  .faculty-profile__identity p,
+  .faculty-profile__detail dt,
+  .faculty-profile__detail dd,
+  .faculty-profile__detail li,
+  .faculty-profile__link-label {
+    font-size: var(--mobile-description-font-size);
+  }
+}

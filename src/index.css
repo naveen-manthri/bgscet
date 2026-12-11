@@ -148,7 +148,7 @@
 --mobile-department-title-large-font: clamp(1.7rem, 6vw, 2.1rem);
 --mobile-line-height: 1.5;
 --mobile-para-desc-gap: clamp(0.75rem, 2vw, 1rem);
---mobile-margin-top: clamp(1.25rem, 3.4vw, 1.8rem);
+--mobile-margin-top: clamp(1.85rem, 4vw, 2.25rem);
 --visit-campus-mobile-margin-top: clamp(2rem, 5vw, 3rem);
 --mobile-padding: 0 clamp(0.9rem, 4vw, 1.25rem);
 --mobile-description-font-size: clamp(0.9rem, 2vw, 1rem);

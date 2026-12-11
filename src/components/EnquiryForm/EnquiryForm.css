@@ -126,6 +126,12 @@
   gap: 0.75rem;
 }
 
+.enquiry-form__name-row {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
 .enquiry-form__input,
 .enquiry-form__form select,
 .enquiry-form__textarea {
@@ -226,6 +232,10 @@
 @media (max-width: 48rem) {
   .enquiry-form {
     padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .enquiry-form__name-row {
+    grid-template-columns: 1fr;
   }
 
   .enquiry-form__container {

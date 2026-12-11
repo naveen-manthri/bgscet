@@ -40,7 +40,7 @@ const ContactEnquiry = () => {
         </div>
 
         <div className="contact-enquiry__form">
-          <EnquiryForm variant="inline" />
+          <EnquiryForm variant="inline" showLastName />
         </div>
 
         <div className="visit-us">

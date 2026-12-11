@@ -182,11 +182,20 @@
 
 @media (max-width: 37.5rem) {
   .placement-offers__carousel {
-    margin-top: var(--mobile-margin-top);
+    margin-top: 0;
   }
 
   .placement-offers__carousel-frame {
-    min-height: 19rem;
+    aspect-ratio: 5 / 3;
+    min-height: 0;
+  }
+
+  .placement-offers__carousel-slide {
+    padding: 0;
+  }
+
+  .placement-offers__carousel-slide:nth-child(-n + 2) {
+    padding: 0rem 0;
   }
 
   .placement-offers > .container {
@@ -205,20 +214,38 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-items: center;
     align-content: center;
-    gap: 0.75rem;
+    gap: 0.5rem 0.35rem;
     overflow: hidden;
-    padding: 0.5rem;
+    height: 100%;
+    padding: 0.25rem 0.5rem;
   }
 
   .placement-offers__department {
     width: 100%;
-    max-width: 4.5rem;
+    max-width: 2.75rem;
+    gap: 0.25rem;
+  }
+
+  .placement-offers__percentage {
+    width: 100%;
+    max-width: 2.75rem;
+    font-size: 0.78rem;
+    outline-width: 0.1rem;
+    outline-offset: 0.16rem;
+  }
+
+  .placement-offers__name {
+    margin-top: 0.15rem;
+    padding: 0.3rem 0.1rem;
+    font-size: 0.55rem;
+    line-height: 1.1;
   }
 }
 
 @media (max-width: 48rem) {
   .placement-offers{
     margin-top: var(--mobile-margin-top);
+    padding-top: 1.25rem;
   }
   .placement-offers__carousel-controls {
     margin-top: 1rem;
@@ -232,7 +259,7 @@
 }
 @media (max-width: 37.5rem) {
     .placement-offers__departments{
-      padding: var(--mobile-margin-top) 0.5rem;
+      padding: 0.25rem 0.5rem;
       margin-top:0;
       margin-bottom: 0;
     }
