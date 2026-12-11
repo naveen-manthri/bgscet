@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import { visionMission } from '../../data/aboutData';
 import './VisionMission.css';
 
@@ -6,7 +7,7 @@ function VisionMission() {
     <section className="vision-mission-section" aria-labelledby="vision-mission-title">
       <div className="about-container vision-mission-grid mobile-padding">
         <div className="vision-image-panel">
-          <img src={visionMission.image} alt="BGSCET students and faculty collaboration" loading="lazy" />
+          <OptimizedImage src={visionMission.image} alt="BGSCET students and faculty collaboration" loading="lazy" />
         </div>
         <div className="about-copy">
           <h2 id="vision-mission-title" className="about-title">

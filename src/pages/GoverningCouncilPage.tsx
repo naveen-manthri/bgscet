@@ -1,3 +1,4 @@
+import OptimizedImage from '../components/OptimizedImage/OptimizedImage'
 import Advertisement from '../components/Advertisement/Advertisement';
 import BannerSection from '../components/BannerSection/BannerSection';
 import '../components/GoverningCouncil/GoverningCouncil.css';
@@ -14,7 +15,7 @@ function GoverningCouncilPage() {
 
       <section className="governing-council-page" aria-label="Governing council section">
         <div className="governing-council-page__image-wrap image-hover-container">
-          <img src={GoverningCouncilImage} alt="Governing Council" className="image-hover-scale" />
+          <OptimizedImage src={GoverningCouncilImage} alt="Governing Council" className="image-hover-scale" />
         </div>
       </section>
         <VisitCampus />

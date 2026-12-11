@@ -1,3 +1,4 @@
+import OptimizedImage from '../../components/OptimizedImage/OptimizedImage'
 import BannerSection from "../../components/BannerSection/BannerSection";
 import TitleImageCarousel from "../../components/TitleImageCarousel/TitleImageCarousel";
 import Advertisement from '../../components/Advertisement/Advertisement';
@@ -38,23 +39,23 @@ function GalleryPage() {
           <h2 className="gallery-page__section-title" id="gallery-cultural-title">Cultural Events</h2>
           <div className="gallery-page__mosaic">
             <figure className="gallery-page__photo gallery-page__mosaic-photo--first image-hover-container">
-              <img src={galleryCulturalEvents[0].src} alt={galleryCulturalEvents[0].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={galleryCulturalEvents[0].src} alt={galleryCulturalEvents[0].alt} className="image-hover-scale" loading="lazy" />
             </figure>
             <figure className="gallery-page__photo gallery-page__mosaic-photo--second image-hover-container">
-              <img src={galleryCulturalEvents[1].src} alt={galleryCulturalEvents[1].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={galleryCulturalEvents[1].src} alt={galleryCulturalEvents[1].alt} className="image-hover-scale" loading="lazy" />
             </figure>
             <figure className="gallery-page__photo gallery-page__mosaic-photo--third image-hover-container">
-              <img src={galleryCulturalEvents[2].src} alt={galleryCulturalEvents[2].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={galleryCulturalEvents[2].src} alt={galleryCulturalEvents[2].alt} className="image-hover-scale" loading="lazy" />
             </figure>
             <div className="gallery-page__mosaic-stack">
               {[galleryCulturalEvents[3], galleryCulturalEvents[4]].map((photo) => (
                 <figure className="gallery-page__photo image-hover-container" key={photo.src}>
-                  <img src={photo.src} alt={photo.alt} className="image-hover-scale" loading="lazy" />
+                  <OptimizedImage src={photo.src} alt={photo.alt} className="image-hover-scale" loading="lazy" />
                 </figure>
               ))}
             </div>
             <figure className="gallery-page__photo gallery-page__mosaic-photo--sixth image-hover-container">
-              <img src={galleryCulturalEvents[5].src} alt={galleryCulturalEvents[5].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={galleryCulturalEvents[5].src} alt={galleryCulturalEvents[5].alt} className="image-hover-scale" loading="lazy" />
             </figure>
           </div>
         </section>
@@ -67,23 +68,23 @@ function GalleryPage() {
           <h2 className="gallery-page__section-title" id="gallery-samvit-title">SAMVIT</h2>
           <div className="gallery-page__mosaic">
             <figure className="gallery-page__photo gallery-page__mosaic-photo--first image-hover-container">
-              <img src={gallerySamvit[0].src} alt={gallerySamvit[0].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={gallerySamvit[0].src} alt={gallerySamvit[0].alt} className="image-hover-scale" loading="lazy" />
             </figure>
             <figure className="gallery-page__photo gallery-page__mosaic-photo--second image-hover-container">
-              <img src={gallerySamvit[1].src} alt={gallerySamvit[1].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={gallerySamvit[1].src} alt={gallerySamvit[1].alt} className="image-hover-scale" loading="lazy" />
             </figure>
             <figure className="gallery-page__photo gallery-page__mosaic-photo--third image-hover-container">
-              <img src={gallerySamvit[2].src} alt={gallerySamvit[2].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={gallerySamvit[2].src} alt={gallerySamvit[2].alt} className="image-hover-scale" loading="lazy" />
             </figure>
             <div className="gallery-page__mosaic-stack">
               {[gallerySamvit[3], gallerySamvit[4]].map((photo) => (
                 <figure className="gallery-page__photo image-hover-container" key={photo.src}>
-                  <img src={photo.src} alt={photo.alt} className="image-hover-scale" loading="lazy" />
+                  <OptimizedImage src={photo.src} alt={photo.alt} className="image-hover-scale" loading="lazy" />
                 </figure>
               ))}
             </div>
             <figure className="gallery-page__photo gallery-page__mosaic-photo--sixth image-hover-container">
-              <img src={gallerySamvit[5].src} alt={gallerySamvit[5].alt} className="image-hover-scale" loading="lazy" />
+              <OptimizedImage src={gallerySamvit[5].src} alt={gallerySamvit[5].alt} className="image-hover-scale" loading="lazy" />
             </figure>
           </div>
         </section>

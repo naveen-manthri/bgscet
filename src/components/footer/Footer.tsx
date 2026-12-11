@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import { footerColumns, footerInfo } from '../../data/landingData';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
@@ -26,7 +27,7 @@ function Footer() {
     <footer className="footer mobile-margin-top ">
       <div className="footer__main">
         <section className="footer__brand" aria-label="College information">
-          <img className="footer__logo" src={footerInfo.logo} alt="BGS College of Engineering and Technology logo" />
+          <OptimizedImage className="footer__logo" src={footerInfo.logo} alt="BGS College of Engineering and Technology logo" />
           <p className="footer__description">{footerInfo.description}</p>
         </section>
 

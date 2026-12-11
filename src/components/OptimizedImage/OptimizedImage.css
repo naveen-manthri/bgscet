@@ -1,0 +1,8 @@
+.optimized-image {
+  display: block;
+}
+
+.optimized-image__img.optimized-image--loading {
+  background-color: #e9ecef;
+}
+

@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import "./HomeCampusLife.css";
 
 import SectionHeading from "../../common/SectionHeading";
@@ -25,7 +26,7 @@ function HomeCampusLife() {
 
             return (
               <article key={item.id} className={`campus-life-card campus-life-card-${index + 1}`}>
-                <div className="image-hover-container"><img src={item.image} alt={item.alt} className="image-hover-scale" loading="lazy" /></div>
+                <div className="image-hover-container"><OptimizedImage src={item.image} alt={item.alt} className="image-hover-scale" loading="lazy" /></div>
               </article>
             );
           })}

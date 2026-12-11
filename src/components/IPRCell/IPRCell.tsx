@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import { useMemo, useState } from "react";
 import Lightbox from "yet-another-react-lightbox";
 import Counter from "yet-another-react-lightbox/plugins/counter";
@@ -28,7 +29,7 @@ const IPRCell = () => {
           <div className="ipr-card" key={item.id}>
             <button type="button"  className="ipr-image-button image-hover-container" onClick={() => setIndex(imageIndex)} aria-label={`Open image: ${item.alt}`}>
 
-              <img src={item.image} alt={item.alt} className="image-hover-scale" />
+              <OptimizedImage src={item.image} alt={item.alt} className="image-hover-scale" />
             </button>
           </div>
         ))}

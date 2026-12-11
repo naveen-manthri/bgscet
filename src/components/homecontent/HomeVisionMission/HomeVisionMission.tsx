@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import { homeVisionMission } from '../../../data/homePageData';
 import './HomeVisionMission.css';
 
@@ -8,7 +9,7 @@ function HomeVisionMission() {
     <section className="home-vision-mission" aria-labelledby="home-vision-mission-title">
       <div className="home-vision-mission__inner">
         <div className="image-container-vision-mission image-hover-container">
-          <img className="home-vision-mission__image image-hover-scale" src={homeVisionMission.image} alt="A swamiji inaugurating a campus event" loading="lazy" />
+          <OptimizedImage className="home-vision-mission__image image-hover-scale" src={homeVisionMission.image} alt="A swamiji inaugurating a campus event" loading="lazy" />
 
 
         </div>

@@ -77,6 +77,12 @@
   object-fit: cover;
   object-position: center; 
 }
+
+.cse-event-image-wrapper .image-hover-container > .optimized-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .cse-event-content {
   background: var(--secondary-bg);
   padding: 1rem;

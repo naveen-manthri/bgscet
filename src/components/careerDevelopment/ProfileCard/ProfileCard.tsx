@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import DepartmentSectionHeading from "../../DepartmentSectionHeading/DepartmentSectionHeading";
 import type { ProfileSection } from "../../../types/careerDevelopment";
 import "./ProfileCard.css";
@@ -13,7 +14,7 @@ const ProfileCard = ({ data }: ProfileCardProps) => {
 
       <div className="profile-card__container">
         <div className="profile-card__image-wrapper">
-          <img src={data.image} alt={data.alt} className="profile-card__image" />
+          <OptimizedImage src={data.image} alt={data.alt} className="profile-card__image" />
         </div>
 
         <div className="profile-card__content flex flex-direction-column flex-one">

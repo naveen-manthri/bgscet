@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import DepartmentSectionHeading from "../DepartmentSectionHeading/DepartmentSectionHeading";
 import BulletSection from "../common/BulletSection/BulletSection";
 import {
@@ -23,7 +24,7 @@ const NSS = () => {
       <DepartmentSectionHeading title={introduction.title} className="department-section-heading--medium" />
       <div className=" nss__intro flex flex-align-center">
         <div className="nss__intro-image">
-          <img src={introduction.image} alt={introduction.alt} className="nss-img" />
+          <OptimizedImage src={introduction.image} alt={introduction.alt} className="nss-img" />
         </div>
 
         <div className="nss__intro-content flex-one">

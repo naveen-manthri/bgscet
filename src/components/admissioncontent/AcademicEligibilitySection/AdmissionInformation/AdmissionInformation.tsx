@@ -1,3 +1,4 @@
+import OptimizedImage from '../../../OptimizedImage/OptimizedImage'
 import "./AdmissionInformation.css";
 import featureLeft from "../../../../assets/images/admission/unique-features-1.png";
 import featureRight from "../../../../assets/images/admission/unique-features-2.png";
@@ -26,8 +27,8 @@ export default function AdmissionInformation() {
       ))}
       </div>
       <div className="unique-features mobile-margin-top  ">
-        <img src={featureLeft}  alt="Unique Feature Left"  className="unique-features__left-image"  />
-        <img src={featureRight} alt="Unique Feature Right"  className="unique-features__right-image"  />
+        <OptimizedImage src={featureLeft}  alt="Unique Feature Left"  className="unique-features__left-image"  />
+        <OptimizedImage src={featureRight} alt="Unique Feature Right"  className="unique-features__right-image"  />
       </div>
     </section>
   );

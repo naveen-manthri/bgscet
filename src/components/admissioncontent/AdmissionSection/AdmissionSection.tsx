@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 
 import "./AdmissionSection.css";
 import admissionImage from "../../../assets/images/admission/admission-image-1.png";
@@ -50,7 +51,7 @@ const AdmissionSection = () => {
       </div>
 
       <div className="admission__image-wrapper image-hover-container">
-        <img src={admissionImage} alt="Admission counselling session" className="admission__image image-hover-scale" />
+        <OptimizedImage src={admissionImage} alt="Admission counselling session" className="admission__image image-hover-scale" />
       </div>
     </section>
   );

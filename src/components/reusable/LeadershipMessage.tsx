@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import DepartmentSectionHeading from '../DepartmentSectionHeading/DepartmentSectionHeading';
 import './LeadershipMessage.css';
 
@@ -26,7 +27,7 @@ function LeadershipMessage({ title, variant, data }: LeadershipMessageProps) {
         <div className="leadership-message__content">
           <figure className="leadership-message__image-wrapper">
             <div className="leadership-message__image-frame image-hover-container">
-              <img className="leadership-message__image image-hover-scale" src={image} alt={imageAlt} />
+              <OptimizedImage className="leadership-message__image image-hover-scale" src={image} alt={imageAlt} />
             </div>
             <figcaption className="leadership-message__caption">{name}</figcaption>
           </figure>

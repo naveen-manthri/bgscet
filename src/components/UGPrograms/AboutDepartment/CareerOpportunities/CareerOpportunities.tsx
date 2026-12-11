@@ -1,3 +1,4 @@
+import OptimizedImage from '../../../OptimizedImage/OptimizedImage'
 import "./CareerOpportunities.css";
 
 import DepartmentSectionHeading from "../../../DepartmentSectionHeading/DepartmentSectionHeading";
@@ -39,7 +40,7 @@ const CareerOpportunities = ({
 
 
           <div className="career-opportunities__image-wrapper flex-one">
-            <img src={data.image}  alt={data.title} className="career-opportunities__image"/>
+            <OptimizedImage src={data.image}  alt={data.title} className="career-opportunities__image"/>
           </div>
 
         </div>

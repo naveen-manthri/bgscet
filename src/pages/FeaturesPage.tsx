@@ -1,3 +1,4 @@
+import OptimizedImage from '../components/OptimizedImage/OptimizedImage'
 import Advertisement from '../components/Advertisement/Advertisement';
 import BannerSection from '../components/BannerSection/BannerSection';
 import FeaturesBanner from '../assets/images/features/Features-of-bgscet-banner.png';
@@ -15,10 +16,10 @@ function FeaturesPage() {
 
       <section className="features-page__gallery" aria-label="BGSCET features gallery">
         <div className="features-page__image-wrap">
-          <img src={FeatureImageOne} alt="BGSCET unique features illustration one" />
+          <OptimizedImage src={FeatureImageOne} alt="BGSCET unique features illustration one" />
         </div>
         <div className="features-page__image-wrap">
-          <img src={FeatureImageTwo} alt="BGSCET unique features illustration two" />
+          <OptimizedImage src={FeatureImageTwo} alt="BGSCET unique features illustration two" />
         </div>
       </section>
 

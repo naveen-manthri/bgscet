@@ -24,7 +24,7 @@
 //             {facilities.map((facility) => (
 //               <div className="col-md-6 col-lg-4" key={facility.id} id={facility.title.toLowerCase().split(' ')[0]}>
 //                 <article className="facility-card h-100">
-//                   <img src={facility.image} alt={facility.title} className="img-fluid" loading="lazy" />
+//                   <OptimizedImage src={facility.image} alt={facility.title} className="img-fluid" loading="lazy" />
 //                   <div className="p-4">
 //                     <div className="d-flex align-items-center gap-2 mb-2">
 //                       <i className={`bi ${facility.icon} fs-4 text-brand`} />

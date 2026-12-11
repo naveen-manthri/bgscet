@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import "./TitleImageCarousel.css";
@@ -120,7 +121,7 @@ function TitleImageCarousel({
         onPointerUp={finishPointerDrag}
         onPointerCancel={cancelPointerDrag}
       >
-        <img
+        <OptimizedImage
           className="title-image-carousel__image"
           src={activeImage.src}
           alt={activeImage.alt}
@@ -134,7 +135,7 @@ function TitleImageCarousel({
         >
           {images.map((image, index) => (
             <div className="title-image-carousel__slide" key={image.src} aria-hidden={index !== activeIndex}>
-              <img
+              <OptimizedImage
                 className="title-image-carousel__slide-image"
                 src={image.src}
                 alt={image.alt}

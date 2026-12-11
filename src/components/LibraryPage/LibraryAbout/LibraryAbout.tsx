@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import "./LibraryAbout.css";
 
 import DepartmentSectionHeading from "../../DepartmentSectionHeading/DepartmentSectionHeading";
@@ -39,7 +40,7 @@ const LibraryAbout = () => {
         </div>
 
         
-        <img src={data.image} alt={data.title} className="library-about__image" />
+        <OptimizedImage src={data.image} alt={data.title} className="library-about__image" />
 
       </div>
     </section>

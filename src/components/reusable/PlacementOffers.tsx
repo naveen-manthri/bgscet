@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import type { PlacementOffersData } from '../../types/placementOffers';
@@ -115,7 +116,7 @@ function PlacementOffers({ data }: PlacementOffersProps) {
               style={{ transform: `translateX(calc(${-activeIndex * 100}% + ${dragOffset}px))` }}
             >
               <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 0}>
-                <img
+                <OptimizedImage
                   className="placement-offers__carousel-image"
                   src={placementImageOne}
                   alt="BGSCET placement highlights, photograph 1"
@@ -123,7 +124,7 @@ function PlacementOffers({ data }: PlacementOffersProps) {
                 />
               </div>
               <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 1}>
-                <img
+                <OptimizedImage
                   className="placement-offers__carousel-image"
                   src={placementImageTwo}
                   alt="BGSCET placement highlights, photograph 2"

@@ -1,19 +1,11 @@
 import {
-  createContext,
-  useContext,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 
 import EnquiryForm from "../components/EnquiryForm/EnquiryForm";
-
-interface EnquiryContextType {
-  openEnquiry: () => void;
-  closeEnquiry: () => void;
-}
-
-const EnquiryContext = createContext<EnquiryContextType | undefined>(undefined);
+import { EnquiryContext } from "./EnquiryHooks";
 
 interface EnquiryProviderProps {
   children: ReactNode;
@@ -50,16 +42,4 @@ export const EnquiryProvider = ({
       />
     </EnquiryContext.Provider>
   );
-};
-
-export const useEnquiry = () => {
-  const context = useContext(EnquiryContext);
-
-  if (!context) {
-    throw new Error(
-      "useEnquiry must be used within EnquiryProvider."
-    );
-  }
-
-  return context;
 };

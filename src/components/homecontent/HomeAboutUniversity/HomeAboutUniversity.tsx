@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import { useId } from 'react';
 import { homeAboutUniversity } from '../../../data/homePageData';
 import AdmissionButton from "../../AdmissionButton/AdmissionButton";
@@ -11,8 +12,8 @@ function HomeAboutUniversity() {
   return (
     <section className=" home-about-university flex mobile-margin-top mobile-padding" aria-labelledby="home-about-university-title">
       <div className="flex flex-one home-about-university__media">
-            <img className="home-about-university__image--front" src={homeAboutUniversity.imageOne} alt="BGSCET ceremony" />
-            <img className="home-about-university__image--back" src={homeAboutUniversity.imageTwo} alt="BGSCET campus building" />
+            <OptimizedImage pictureClassName="home-about-university__image-frame--front" className="home-about-university__image--front" src={homeAboutUniversity.imageOne} alt="BGSCET ceremony" />
+            <OptimizedImage pictureClassName="home-about-university__image-frame--back" className="home-about-university__image--back" src={homeAboutUniversity.imageTwo} alt="BGSCET campus building" />
             <div className="home-about-university__badge" aria-label="Admission open by 2026 BGSCET">
               <svg className="home-about-university__badge-ring" viewBox="0 0 120 120" aria-hidden="true">
                 <defs>
@@ -21,11 +22,11 @@ function HomeAboutUniversity() {
                 <circle className="home-about-university__badge-fill" cx="60" cy="60" r="58" />
                 <text className="home-about-university__badge-text">
                   <textPath href={`#${badgeTextPathId}`} startOffset="0%">
-                    ADMISSION OPEN BY 2026 BGSCET
+                    ADMISSION OPEN BY 2026-2027 BGSCET
                   </textPath>
                 </text>
               </svg>
-              <img className="home-about-university__badge-star star-icon-badge" src={starImage} alt="" aria-hidden="true" />
+              <OptimizedImage className="home-about-university__badge-star star-icon-badge" src={starImage} alt="" aria-hidden="true" />
             </div>
         </div>
 

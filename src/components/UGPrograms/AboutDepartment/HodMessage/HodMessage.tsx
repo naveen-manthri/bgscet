@@ -1,3 +1,4 @@
+import OptimizedImage from '../../../OptimizedImage/OptimizedImage'
 import "./HodMessage.css";
 
 import DepartmentSectionHeading from "../../../DepartmentSectionHeading/DepartmentSectionHeading";
@@ -23,7 +24,7 @@ const HodMessage = ({
 
         <aside className="flex flex-direction-column flex-align-center hod-message__profile">
 
-          <img src={data.image} alt={data.name} className="hod-message__image" />
+          <OptimizedImage src={data.image} alt={data.name} className="hod-message__image" />
 
 
 

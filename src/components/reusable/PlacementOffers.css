@@ -217,6 +217,9 @@
 }
 
 @media (max-width: 48rem) {
+  .placement-offers{
+    margin-top: var(--mobile-margin-top);
+  }
   .placement-offers__carousel-controls {
     margin-top: 1rem;
   }

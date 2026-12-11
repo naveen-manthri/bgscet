@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import "./FacultyProfile.css";
 import { FaGoogleScholar, FaLinkedinIn } from "react-icons/fa6";
 import { SiOrcid, SiScopus } from "react-icons/si";
@@ -108,7 +109,7 @@ export default function FacultyProfile({ faculty }: FacultyProfileProps) {
   return (
     <article className="faculty-profile">
       <header className="faculty-profile__identity">
-        <img src={faculty.image} alt={faculty.imageAlt || faculty.name} />
+        <OptimizedImage src={faculty.image} alt={faculty.imageAlt || faculty.name} />
         <h1>{faculty.name}</h1>
         <p>{faculty.designation}</p>
       </header>

@@ -101,7 +101,7 @@
   margin-top: var(--primary-margin-top);
 }
 
-.physical-education__achievement > img {
+.physical-education__achievement > .physical-education__achievement-image {
   width: 100vw;
   max-width: none;
   height: auto;
@@ -147,7 +147,7 @@
   text-align: left;
 }
 
-.physical-education__recognitions article:nth-child(3) img {
+.physical-education__recognitions article:nth-child(3) .optimized-image {
   grid-row: 1 / span 2;
 }
 

@@ -15,16 +15,24 @@
   margin-bottom: 0;
 }
 
-.home-about-university__image--front {
+.home-about-university__media > .optimized-image.home-about-university__image-frame--front {
+  display: block;
+  flex: 0 0 40%;
   transform: translateY(10%);
   width: 40%;
-  height: 75%;
 }
 
-.home-about-university__image--back {
+.home-about-university__media > .optimized-image.home-about-university__image-frame--back {
+  display: block;
+  flex: 0 0 45%;
   transform: translateY(-10%);
   width: 45%;
-  height: 75%;
+}
+
+.home-about-university__image--front,
+.home-about-university__image--back {
+  width: 100%;
+  height: auto;
 }
 
 .home-about-university__badge {
@@ -143,12 +151,13 @@
     min-height: 19rem;
   }
 
-  .home-about-university__image--front {
+  .home-about-university__media > .optimized-image.home-about-university__image-frame--front {
+    flex-basis: 34%;
     width: 34%;
   }
 
-  .home-about-university__image--back {
-    left: 29%;
+  .home-about-university__media > .optimized-image.home-about-university__image-frame--back {
+    flex-basis: 52%;
     width: 52%;
   }
 

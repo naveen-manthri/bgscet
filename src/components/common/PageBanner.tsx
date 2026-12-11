@@ -1,3 +1,5 @@
+import { getOptimizedImageSources } from '../OptimizedImage/optimizedImageSources'
+
 interface PageBannerProps {
   title: string;
   subtitle: string;
@@ -5,8 +7,13 @@ interface PageBannerProps {
 }
 
 function PageBanner({ title, subtitle, backgroundImage }: PageBannerProps) {
+  const formats = getOptimizedImageSources(backgroundImage)
+  const background = formats
+    ? `image-set(${formats.avif ? `url("${formats.avif}") type("image/avif"), ` : ''}${formats.webp ? `url("${formats.webp}") type("image/webp"), ` : ''}url("${backgroundImage}"))`
+    : `url(${backgroundImage})`
+
   return (
-    <section className="page-banner" style={{ backgroundImage: `url(${backgroundImage})` }}>
+    <section className="page-banner" style={{ backgroundImage: background }}>
       <div className="overlay" />
       <div className="container position-relative">
         <div className="row justify-content-center text-center">

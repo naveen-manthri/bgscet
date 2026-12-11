@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import { useMemo, useState, type ReactNode } from "react";
 import './imageCard.css';
 
@@ -65,7 +66,7 @@ const ImageCard = ({
                     const imageIndex = lightboxData.findIndex((image) => image.id === event.id);
                     setIndex(imageIndex >= 0 ? imageIndex : i);
                   }} aria-label={`Open image: ${event.title}`}>
-                    <span className="image-hover-container"><img src={event.image} alt={event.alt} className="cse-event-image image-hover-scale" /></span>
+                    <span className="image-hover-container"><OptimizedImage src={event.image} alt={event.alt} className="cse-event-image image-hover-scale" /></span>
                   </button>
 
                   {showDetails && (

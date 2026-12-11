@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+src/assets/**/*.avif
+src/assets/**/*.webp
+src/assets/.image-conversion-settings.json
+!src/assets/images/banner/facilities/seminar-hall.webp
 
 # Editor directories and files
 .vscode/*

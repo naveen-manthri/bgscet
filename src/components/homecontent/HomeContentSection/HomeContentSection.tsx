@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import './HomeContentSection.css';
 
 type HomeContentSectionProps = {
@@ -30,7 +31,7 @@ function HomeContentSection({
 
   const imageElement = (
     <div className=" home-content-section__image-container image-hover-container">
-      <img className="home-content-section__image image-hover-scale" src={image} alt={imageAlt} />
+      <OptimizedImage className="home-content-section__image image-hover-scale" src={image} alt={imageAlt} />
     </div>
   );
 

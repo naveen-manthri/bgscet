@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import "./career.css";
 
 import type { CareerHeroData } from "../../types/career";
@@ -10,7 +11,7 @@ const CareerHero = ({ data }: CareerHeroProps) => {
   return (
     <section className="career-hero flex flex-direction-column mobile-margin-top mobile-padding">
       <div className="career-hero__image">
-        <img src={data.image} alt={data.imageAlt} />
+        <OptimizedImage src={data.image} alt={data.imageAlt} />
       </div>
 
       <div className="career-hero__content flex flex-direction-column">

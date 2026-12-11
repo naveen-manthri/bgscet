@@ -5,7 +5,7 @@
   --career-card-gap: 3rem;
   --career-paragraph-size: 1.25rem;
   --text: #4c4949;
-  --career-line-height: var(--line-height);;
+  --career-line-height: var(--line-height);
   --career-font-family: "Poppins", sans-serif;
   --career-image-width: 18rem;
   --career-image-radius: var(--list-item-gap);
@@ -36,7 +36,7 @@
 
 .profile-card__content {
   
-  gap: 1rem;
+  gap: var(--list-item-gap);
   margin-top: 0.3rem;
 }
 .profile-card__content a {
@@ -56,7 +56,7 @@
 }
 .profile-card__content p {
   margin: 0;
-  font-size: var(--font-size);;
+  font-size: var(--font-size);
   color: var(--text);
   font-family: var(--career-font-family);
   line-height: var(--line-height);

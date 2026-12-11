@@ -1,3 +1,4 @@
+import OptimizedImage from '../OptimizedImage/OptimizedImage'
 import { placementStats, recruiters } from '../../data/placementsData';
 import SectionHeading from '../common/SectionHeading';
 
@@ -31,7 +32,7 @@ function PlacementMarquee() {
         <div className="logo-marquee-track">
           {logoStrip.map((company, index) => (
             <div className="logo-item" key={`${company.id}-${index}`}>
-              <img src={company.logo} alt={company.name} loading="lazy" />
+              <OptimizedImage src={company.logo} alt={company.name} loading="lazy" />
             </div>
           ))}
         </div>

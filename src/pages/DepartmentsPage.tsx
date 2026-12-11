@@ -25,7 +25,7 @@
 //             {departments.map((department) => (
 //               <div className="col-md-6 col-lg-4" key={department.id}>
 //                 <article className="department-detail-card h-100">
-//                   <img src={department.image} alt={department.name} className="img-fluid" loading="lazy" />
+//                   <OptimizedImage src={department.image} alt={department.name} className="img-fluid" loading="lazy" />
 //                   <div className="p-4">
 //                     <h3 className="h5 mb-2">{department.name}</h3>
 //                     <p className="mb-2">{department.description}</p>

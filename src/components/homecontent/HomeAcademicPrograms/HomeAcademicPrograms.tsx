@@ -1,3 +1,4 @@
+import OptimizedImage from '../../OptimizedImage/OptimizedImage'
 import "./HomeAcademicPrograms.css";
 import { academicPrograms } from "../../../data/academicProgramsData";
 import AdmissionButton from "../../../components/AdmissionButton/AdmissionButton";
@@ -13,7 +14,7 @@ function HomeAcademicPrograms() {
         <div className="programs-grid flex flex-justify-between ">
           {academicPrograms.map((program) => (
             <article className="flex flex-direction-column program-card" key={program.id}>
-              <img src={program.image} alt={program.title} className="program-image" loading="lazy"  />
+              <OptimizedImage src={program.image} alt={program.title} className="program-image" loading="lazy"  />
 
               <div className="flex flex-direction-column flex-align-start flex-justify-between program-content">
                 <h3 className="program-title">

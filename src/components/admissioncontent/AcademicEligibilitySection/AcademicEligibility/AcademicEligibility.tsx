@@ -1,3 +1,4 @@
+import OptimizedImage from '../../../OptimizedImage/OptimizedImage'
 import "./AcademicEligibility.css";
 
 import AcademicHeading from "../../../common/AcademicEligibilityHeading/AcademicEligibilityHeading";
@@ -17,11 +18,11 @@ export default function AcademicEligibility() {
         <div className="academic-eligibility__wrapper">
           <aside className="academic-eligibility__images display-block">
             <figure className="image-hover-container">
-              <img src={academicTop} alt="" className="image-hover-scale academic-top-img" />
+              <OptimizedImage src={academicTop} alt="" className="image-hover-scale academic-top-img" />
             </figure>
 
             <figure className="image-hover-container">
-              <img src={studentsGroup} alt="" className="image-hover-scale academic-bottom-img" />
+              <OptimizedImage src={studentsGroup} alt="" className="image-hover-scale academic-bottom-img" />
             </figure>
           </aside>
 

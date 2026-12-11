@@ -1,6 +1,6 @@
 import "./AdmissionButton.css";
 
-import { useEnquiry } from "../../context/EnquiryContext";
+import { useEnquiry } from "../../context/EnquiryHooks";
 import { admissionButtonData } from "../../data/admissionButtonData";
 
 interface AdmissionButtonProps {

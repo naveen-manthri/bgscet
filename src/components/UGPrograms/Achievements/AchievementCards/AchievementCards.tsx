@@ -1,3 +1,4 @@
+import OptimizedImage from '../../../OptimizedImage/OptimizedImage'
 import DepartmentSectionHeading from "../../../DepartmentSectionHeading/DepartmentSectionHeading";
 import ImageCard from "../../../common/imageCards/imageCard";
 
@@ -27,7 +28,7 @@ const AchievementCards = ({ data }: AchievementCardsProps) => (
                   onClick={() => openImage(achievement)}
                   aria-label={`Open image: ${achievement.title}`}
                 >
-                  <img src={achievement.image} alt={achievement.alt} className="achievement-image" />
+                  <OptimizedImage src={achievement.image} alt={achievement.alt} className="achievement-image" />
                 </button>
               </div>
               {index !== data.achievements.length - 1 && <hr className="achievement-divider" />}

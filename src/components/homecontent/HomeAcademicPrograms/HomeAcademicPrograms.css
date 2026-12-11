@@ -17,7 +17,7 @@
   --academic-radius: 0.75rem;
 
   --academic-card-width: 22.5rem;
-  --academic-image-height: 12rem;
+  --academic-image-height: 15rem;
 
   --academic-padding: 1.15rem;
 
@@ -125,6 +125,23 @@
   object-fit: cover;
   display: block;
 }
+
+.program-card > .optimized-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--academic-image-height);
+  overflow: hidden;
+}
+
+.program-card > .optimized-image > .program-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .program-content {
   flex: 1;
 
@@ -178,12 +195,13 @@
 
   display: -webkit-box;
   line-clamp: 3;
-  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 
+  height: 4.65em;
+  max-height: 4.65em;
   overflow: hidden;
 
-  flex: 1;
+  flex: 0 1 auto;
 }
 
 .program-read-more {
@@ -235,22 +253,25 @@
 }
 
 @media (min-width: 48.01rem) {
-  .program-card {
-    height: 32rem;
+  .program-image {
+    height: var(--academic-image-height);
   }
 
-  .program-image {
-    flex: 0 0 55%;
-    height: auto;
+  .program-card > .optimized-image {
+    height: var(--academic-image-height);
   }
 
   .program-content {
-    flex: 0 0 45%;
+    flex: 1 1 auto;
   }
 }
 
 @media (min-width: 48.01rem) and (max-width: 64rem) {
   .program-image {
+    flex-basis: 50%;
+  }
+
+  .program-card > .optimized-image {
     flex-basis: 50%;
   }
 
@@ -261,7 +282,11 @@
 
 @media (min-width: 87.51rem) {
   .program-image {
-    height: 14rem;
+    height: 15.5rem;
+  }
+
+  .program-card > .optimized-image {
+    height: 15.5rem;
   }
 }
 
@@ -280,6 +305,11 @@
   }
 
   .program-image {
+    height: 14.5rem;
+  }
+
+  .program-card > .optimized-image {
+    flex: 0 0 11.5rem;
     height: 11.5rem;
   }
 
@@ -305,11 +335,15 @@
   }
 
   .program-card {
-    min-height: 24rem;
+    min-height: 0;
   }
 
   .program-image {
-    height: 11rem;
+    height: 13.5rem;
+  }
+
+  .program-card > .optimized-image {
+    height: 13.5rem;
   }
 
   .program-title {
@@ -356,6 +390,12 @@
     height: auto;
     aspect-ratio: 1.45;
     object-fit: cover;
+  }
+
+  .program-card > .optimized-image {
+    flex: 0 0 auto;
+    height: auto;
+    aspect-ratio: 1.45;
   }
 
   .program-content {
@@ -420,15 +460,19 @@
   .program-card {
     flex: 0 0 clamp(13.6rem, 28.2vw, 17.9rem);
     width: auto;
-    height: clamp(22rem, 34vw, 25rem);
     min-height: 0;
   }
 
   .program-image {
     flex: 0 0 clamp(9rem, 15vw, 11rem);
     width: 100%;
-    height: clamp(9rem, 15vw, 11rem);
+    height: clamp(11rem, 16vw, 13.5rem);
     object-fit: cover;
+  }
+
+  .program-card > .optimized-image {
+    flex: 0 0 clamp(11rem, 16vw, 13.5rem);
+    height: clamp(11rem, 16vw, 13.5rem);
   }
 
   .program-content {
