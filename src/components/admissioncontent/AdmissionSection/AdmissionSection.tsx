@@ -51,7 +51,7 @@ const AdmissionSection = () => {
       </div>
 
       <div className="admission__image-wrapper image-hover-container">
-        <OptimizedImage src={admissionImage} alt="Admission counselling session" className="admission__image image-hover-scale" />
+        <OptimizedImage src={admissionImage} alt="Admission counselling session" className="admission__image image-hover-scale" skeletonShape="rectangle" />
       </div>
     </section>
   );

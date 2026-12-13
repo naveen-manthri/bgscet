@@ -1,8 +1,91 @@
 .optimized-image {
   display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.optimized-image__img {
+  display: block;
+  transition: opacity 180ms ease;
+}
+
+.optimized-image--loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 80%
+    ),
+    #e9ecef;
+  background-size: 200% 100%, 100% 100%;
+  animation: optimized-image-shimmer 1.25s ease-in-out infinite;
 }
 
 .optimized-image__img.optimized-image--loading {
-  background-color: #e9ecef;
+  opacity: 0;
+}
+
+.optimized-image__img.optimized-image--loaded {
+  opacity: 1;
+}
+
+.optimized-image__img.optimized-image--failed {
+  opacity: 0;
+}
+
+.optimized-image__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+  color: #6c757d;
+  background: #f1f3f5;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.optimized-image--skeleton-square::before,
+.skeleton-square::before {
+  border-radius: 6px;
+}
+
+.optimized-image--skeleton-rectangle::before,
+.skeleton-rectangle::before {
+  border-radius: 3px;
+}
+
+.optimized-image--skeleton-circle::before,
+.skeleton-circle::before {
+  border-radius: 50%;
+  inset: 50% auto auto 50%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes optimized-image-shimmer {
+  from {
+    background-position: 200% 0, 0 0;
+  }
+
+  to {
+    background-position: -200% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optimized-image--loading::before {
+    animation: none;
+  }
 }
 

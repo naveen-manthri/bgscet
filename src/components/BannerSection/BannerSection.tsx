@@ -81,7 +81,17 @@ function BannerSection({
           <>
             <div className="home-hero__carousel">
               {slides.map((slide, index) => (
-                <OptimizedImage key={slide.image} src={slide.image} alt={slide.alt} loading={index === activeSlideIndex ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} className={`banner-image home-hero__slide${index === activeSlideIndex ? ' home-hero__slide--active' : ''}`} aria-hidden={index !== activeSlideIndex} />
+                <OptimizedImage
+                  key={slide.image}
+                  src={slide.image}
+                  alt={slide.alt}
+                  loading="eager"
+                  fetchPriority={index === activeSlideIndex ? "high" : "low"}
+                  pictureClassName={`banner-image home-hero__slide${index === activeSlideIndex ? ' home-hero__slide--active' : ''}`}
+                  className="home-hero__slide-image"
+                  skeletonShape="rectangle"
+                  aria-hidden={index !== activeSlideIndex}
+                />
               ))}
             </div>
             {activeSlideIndex === 0 && (
@@ -130,14 +140,11 @@ function BannerSection({
               <>
                 <div className="banner-carousel">
                   {slides.map((slide, index) => (
-                    <OptimizedImage
-                      key={slide.image}
-                      src={slide.image}
-                      alt={slide.alt}
-                      loading={index === activeSlideIndex ? "eager" : "lazy"}
-                      fetchPriority={index === 0 ? "high" : "auto"}
-                      className={`banner-carousel__slide${index === activeSlideIndex ? " banner-carousel__slide--active" : ""}`}
-                      aria-hidden={index !== activeSlideIndex}
+                    <OptimizedImage key={slide.image} src={slide.image} alt={slide.alt} loading="eager"
+                      fetchPriority={index === activeSlideIndex ? "high" : "low"}
+                      pictureClassName={`banner-carousel__slide${index === activeSlideIndex ? " banner-carousel__slide--active" : ""}`}
+                      className="banner-carousel__slide-image"
+                      skeletonShape="rectangle" aria-hidden={index !== activeSlideIndex}
                     />
                   ))}
                 </div>
@@ -177,7 +184,7 @@ function BannerSection({
               </>
             ) : (
               <>
-                <OptimizedImage src={image} alt={title} loading="eager" fetchPriority="high" className="banner-image" />
+                <OptimizedImage src={image} alt={title} loading="eager" fetchPriority="high" className="banner-image" skeletonShape="rectangle" />
                 <h2 className="banner-title flex flex-center">{title}</h2>
               </>
             )}

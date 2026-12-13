@@ -307,7 +307,7 @@ function MainNavbar() {
     <nav className="main-navbar" aria-label="Primary navigation">
       <div className="main-navbar__inner">
         <Link className="main-navbar__brand" to="/" onClick={closeMenu}>
-          <OptimizedImage className="main-header__logo" src={headerLogo} alt="" aria-hidden="true" />
+          <OptimizedImage className="main-header__logo" src={headerLogo} alt="" aria-hidden="true" skeletonShape="circle" />
           <span className="main-navbar__brand-name">
             <span>BGSCET</span>
             <span>Engineering</span>
@@ -323,7 +323,7 @@ function MainNavbar() {
         <ul ref={menuRef} className={`main-navbar__menu${isOpen ? ' is-open' : ''}`} id="main-navbar-menu">
           <li className="main-navbar__menu-header">
             <Link className="main-navbar__brand" to="/" onClick={closeMenu}>
-              <OptimizedImage className="main-header__logo" src={headerLogo} alt="" aria-hidden="true" />
+              <OptimizedImage className="main-header__logo" src={headerLogo} alt="" aria-hidden="true" skeletonShape="circle" />
               <span className="main-navbar__brand-name">
                 <span>BGSCET</span>
                 <span>Engineering</span>

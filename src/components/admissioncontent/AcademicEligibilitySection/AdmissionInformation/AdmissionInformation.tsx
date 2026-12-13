@@ -27,8 +27,8 @@ export default function AdmissionInformation() {
       ))}
       </div>
       <div className="unique-features mobile-margin-top  ">
-        <OptimizedImage src={featureLeft}  alt="Unique Feature Left"  className="unique-features__left-image"  />
-        <OptimizedImage src={featureRight} alt="Unique Feature Right"  className="unique-features__right-image"  />
+        <OptimizedImage src={featureLeft} alt="Unique Feature Left" pictureClassName="unique-features__left-frame" className="unique-features__left-image" skeletonShape="rectangle" />
+        <OptimizedImage src={featureRight} alt="Unique Feature Right" pictureClassName="unique-features__right-frame" className="unique-features__right-image" skeletonShape="rectangle" />
       </div>
     </section>
   );

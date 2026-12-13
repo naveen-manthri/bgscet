@@ -9,7 +9,7 @@ function MainHeader() {
     <header className="main-header">
       <div className="main-header__inner">
         <Link to="/" className="main-header__logo-link" aria-label="Go to BGSCET home">
-          <OptimizedImage className="main-header__logo" src={leftLogo} alt="BGSCET logo" loading="eager" />
+          <OptimizedImage className="main-header__logo" src={leftLogo} alt="BGSCET logo" loading="eager" skeletonShape="circle" />
         </Link>
 
         <div className="main-header__copy">
@@ -21,7 +21,7 @@ function MainHeader() {
           <p className="main-header__meta">(Approved by AICTE, New Delhi and Affiliated to VTU, Belagavi)</p>
         </div>
 
-        <OptimizedImage pictureClassName="main-header__emblem-picture" className="main-header__emblem" src={rightLogo} alt="BGSCET emblem" loading="eager" />
+        <OptimizedImage pictureClassName="main-header__emblem-picture" className="main-header__emblem" src={rightLogo} alt="BGSCET emblem" loading="eager" skeletonShape="circle" />
       </div>
     </header>
   );
