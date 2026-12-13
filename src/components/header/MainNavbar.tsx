@@ -374,17 +374,27 @@ function MainNavbar() {
 
                 <div className="main-navbar__link-row">
                   {hasChildren ? (
-                    <span className="main-navbar__link main-navbar__link--parent"
-                      role="button"  tabIndex={0}   aria-haspopup="true" aria-expanded={openDropdown === item.label} onClick={(event) => { event.preventDefault();
-                        setOpenDropdown((current) => getDropdownClickState(current, item.label));
-                      }} onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault();
+                    <>
+                      <NavLink
+                        className={({ isActive }) => `main-navbar__link main-navbar__link--parent${isActive ? ' is-active' : ''}`}
+                        to={item.path}
+                        onClick={closeMenu}
+                      >
+                        {item.label}
+                      </NavLink>
+                      <button
+                        className="main-navbar__dropdown-button"
+                        type="button"
+                        aria-label={`Toggle ${item.label} menu`}
+                        aria-expanded={openDropdown === item.label}
+                        aria-controls={`main-navbar-dropdown-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                        onClick={() => {
                           setOpenDropdown((current) => getDropdownClickState(current, item.label));
-                        }
-                      }}  >
-                      {item.label}
-                    </span>
+                        }}
+                      >
+                        <span aria-hidden="true">›</span>
+                      </button>
+                    </>
                   ) : (
                     <NavLink className={({ isActive }) => `main-navbar__link${isActive ? ' is-active' : ''}`} to={item.path} onClick={closeMenu}>
                       {item.label}
@@ -402,6 +412,7 @@ function MainNavbar() {
                         rootDropdownRefs.current.delete(item.label);
                       }
                     }}
+                    id={`main-navbar-dropdown-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                     className={`main-navbar__dropdown${openDropdown === item.label ? ' is-open' : ''}`}
                     style={rootDropdownMaxWidths.has(item.label) ? { maxWidth: `${rootDropdownMaxWidths.get(item.label)}px` } : undefined}
                   >

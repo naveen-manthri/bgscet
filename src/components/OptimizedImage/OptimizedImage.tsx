@@ -49,17 +49,9 @@ function OptimizedImageComponent({
 
     const image = imageRef.current
     if (image?.complete && image.naturalWidth > 0) {
-      const completeImage = async () => {
-        try {
-          await image.decode()
-        } catch {
-          if (image.naturalWidth === 0) return
-        }
-        if (currentSrcRef.current === src && image.naturalWidth > 0) {
-          setLoadState({ src, loaded: true, failed: false })
-        }
+      if (currentSrcRef.current === src) {
+        setLoadState({ src, loaded: true, failed: false })
       }
-      void completeImage()
     }
   }, [src])
 
@@ -122,17 +114,10 @@ function OptimizedImageComponent({
         height={height} className={['optimized-image__img', stateClass, className].filter(Boolean).join(' ')}
         onLoad={(event) => {
           const image = event.currentTarget
-          void (async () => {
-            try {
-              await image.decode()
-            } catch {
-              if (image.naturalWidth === 0) return
-            }
-            if (currentSrcRef.current === src && image.naturalWidth > 0) {
-              setLoadState({ src, loaded: true, failed: false })
-              onLoad?.(event)
-            }
-          })()
+          if (currentSrcRef.current === src && image.naturalWidth > 0) {
+            setLoadState({ src, loaded: true, failed: false })
+            onLoad?.(event)
+          }
         }}
         onError={(event) => {
           if (currentSrcRef.current !== src) return

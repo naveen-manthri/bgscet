@@ -576,6 +576,17 @@ img:not(.main-header__logo):not(.main-header__emblem):not(.footer__logo):not(.st
   user-select: none;
 }
 
+.main-navbar__dropdown-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
 
 .main-navbar__dropdown {
   position: absolute;
@@ -1060,34 +1071,29 @@ grid-template-columns: 1fr;  gap: 1.5rem;
     padding-right: 0;
   }
 
-  .main-navbar__link--parent::before {
-    content: "";
+  .main-navbar__link-row {
+    align-items: stretch;
+  }
+
+  .main-navbar__dropdown-button {
     display: inline-flex;
-    width: 3.5rem;
-    height: 2rem;
-    flex: 0 0 auto;
-    order: 1;
-    align-items: center;
-    justify-content: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0.15rem 0;
     border: 0.08rem solid currentColor;
     border-radius: 999px;
   }
 
-  .main-navbar__link--parent::after {
-    content: "";
-    position: absolute;
-    top: calc(50% - 0.3rem);
-    right: 1.5rem;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-right: 0.13rem solid currentColor;
-    border-bottom: 0.13rem solid currentColor;
-    transform: rotate(45deg);
-    transition: transform var(--transition), color var(--transition);
+  .main-navbar__dropdown-button > span {
+    display: inline-flex;
+    font-size: 1.35rem;
+    line-height: 1;
+    transform: rotate(90deg);
+    transition: transform var(--transition);
   }
 
-  .main-navbar__link--parent[aria-expanded="true"]::after {
-    transform: rotate(225deg);
+  .main-navbar__dropdown-button[aria-expanded="true"] > span {
+    transform: rotate(270deg);
   }
 
   .main-navbar__dropdown {
