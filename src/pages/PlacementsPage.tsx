@@ -4,7 +4,7 @@ import PlacementPosterGallery from '../components/reusable/PlacementPosterGaller
 import PlacementOffers from '../components/reusable/PlacementOffers';
 import Advertisement from '../components/Advertisement/Advertisement';
 import { placementOffersData } from '../data/placementOffersData';
-import toppersBanner from '../assets/images/home/toppers.jpeg';
+import toppersBanner from '../assets/images/home/toppers.png';
 import './PlacementsPage.css';
 
 function PlacementsPage() {

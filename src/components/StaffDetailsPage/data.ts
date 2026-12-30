@@ -1,4 +1,4 @@
-import toppersBanner from "../../assets/images/home/toppers.jpeg";
+import toppersBanner from "../../assets/images/home/toppers.png";
 import type { StaffDetailsPageData } from "./types";
 
 export { toppersBanner };

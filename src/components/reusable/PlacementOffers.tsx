@@ -5,6 +5,7 @@ import type { PlacementOffersData } from '../../types/placementOffers';
 import SectionHeading from '../common/SectionHeading';
 import placementImageOne from '../../assets/images/bgscetPlacements/IMG-20261209-WA0011.jpg';
 import placementImageTwo from '../../assets/images/bgscetPlacements/IMG-20261209-WA0012.jpg';
+import jobOffers from '../../assets/images/bgscetPlacements/job-offers-2026.png';
 import './PlacementOffers.css';
 
 const slideCount = 3;
@@ -103,35 +104,21 @@ function PlacementOffers({ data }: PlacementOffersProps) {
         <SectionHeading subtitle={data.subtitle} title={data.title} underline center />
 
         <section className="placement-offers__carousel" aria-label="BGSCET placement highlights">
-          <div
-            className={`placement-offers__carousel-frame${isDragging ? ' placement-offers__carousel-frame--dragging' : ''}`}
-            aria-live="polite"
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={finishPointerDrag}
-            onPointerCancel={cancelPointerDrag}
-          >
-            <div
-              className="placement-offers__carousel-track"
-              style={{ transform: `translateX(calc(${-activeIndex * 100}% + ${dragOffset}px))` }}
-            >
+          <div className={`placement-offers__carousel-frame${isDragging ? ' placement-offers__carousel-frame--dragging' : ''}`}
+            aria-live="polite" onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove} onPointerUp={finishPointerDrag}
+            onPointerCancel={cancelPointerDrag} >
+            <div className="placement-offers__carousel-track" style={{ transform: `translateX(calc(${-activeIndex * 100}% + ${dragOffset}px))` }} >
               <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 0}>
-                <OptimizedImage
-                  className="placement-offers__carousel-image"
-                  src={placementImageOne}
-                  alt="BGSCET placement highlights, photograph 1"
-                  draggable="false"
-                />
+                <OptimizedImage className="placement-offers__carousel-image" src={placementImageOne} alt="BGSCET placement highlights, photograph 1" draggable="false" />
               </div>
               <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 1}>
-                <OptimizedImage
-                  className="placement-offers__carousel-image"
-                  src={placementImageTwo}
-                  alt="BGSCET placement highlights, photograph 2"
-                  draggable="false"
-                />
+                <OptimizedImage className="placement-offers__carousel-image" src={placementImageTwo} alt="BGSCET placement highlights, photograph 2" draggable="false" />
               </div>
               <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 2}>
+                <OptimizedImage className="placement-offers__carousel-image" src={jobOffers} alt="BGSCET placement 2026" draggable="false" />
+              </div>
+              <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 3}>
                 <ul className="placement-offers__departments" aria-label="Placement offers by department">
                   {data.departments.map((department) => (
                     <li className="placement-offers__department" key={department.name}>
@@ -144,22 +131,12 @@ function PlacementOffers({ data }: PlacementOffersProps) {
             </div>
           </div>
           <div className="placement-offers__carousel-controls" role="group" aria-label="Placement carousel controls">
-            <button
-              className="placement-offers__carousel-arrow"
-              type="button"
-              aria-label="Previous placement highlight"
-              onClick={showPrevious}
-            >
+            <button className="placement-offers__carousel-arrow" type="button" aria-label="Previous placement highlight" onClick={showPrevious} >
               <svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
                 <path d="M58 12H4M4 12l10-10M4 12l10 10" />
               </svg>
             </button>
-            <button
-              className="placement-offers__carousel-arrow"
-              type="button"
-              aria-label="Next placement highlight"
-              onClick={showNext}
-            >
+            <button className="placement-offers__carousel-arrow" type="button" aria-label="Next placement highlight" onClick={showNext} >
               <svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
                 <path d="M2 12h54M56 12 46 2M56 12 46 22" />
               </svg>
