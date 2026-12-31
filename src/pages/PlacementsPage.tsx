@@ -12,7 +12,7 @@ function PlacementsPage() {
     <>
       <BannerSection image={toppersBanner} title="Placements" fullImage />
       <Advertisement />
-      <PlacementOffers data={placementOffersData} />
+      <PlacementOffers data={placementOffersData} reverseControls />
       <PlacementPosterGallery />
 
       <PlacementMarquee />

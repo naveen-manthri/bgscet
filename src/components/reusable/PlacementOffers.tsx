@@ -12,9 +12,10 @@ const slideCount = 3;
 
 interface PlacementOffersProps {
   data: PlacementOffersData;
+  reverseControls?: boolean;
 }
 
-function PlacementOffers({ data }: PlacementOffersProps) {
+function PlacementOffers({ data, reverseControls = false }: PlacementOffersProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -22,16 +23,20 @@ function PlacementOffers({ data }: PlacementOffersProps) {
   const dragPointerId = useRef<number | null>(null);
 
   useEffect(() => {
+    setActiveIndex((current) => current >= slideCount ? 0 : current);
+  }, [slideCount]);
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
     const intervalId = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slideCount);
+      setActiveIndex((current) => current >= slideCount - 1 ? 0 : current + 1);
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [slideCount]);
 
   const showPrevious = () => {
     setActiveIndex((current) => (current - 1 + slideCount) % slideCount);
@@ -118,7 +123,7 @@ function PlacementOffers({ data }: PlacementOffersProps) {
               <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 2}>
                 <OptimizedImage className="placement-offers__carousel-image" src={jobOffers} alt="BGSCET placement 2026" draggable="false" />
               </div>
-              <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 3}>
+              {/* <div className="placement-offers__carousel-slide" aria-hidden={activeIndex !== 3}>
                 <ul className="placement-offers__departments" aria-label="Placement offers by department">
                   {data.departments.map((department) => (
                     <li className="placement-offers__department" key={department.name}>
@@ -127,19 +132,21 @@ function PlacementOffers({ data }: PlacementOffersProps) {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="placement-offers__carousel-controls" role="group" aria-label="Placement carousel controls">
-            <button className="placement-offers__carousel-arrow" type="button" aria-label="Previous placement highlight" onClick={showPrevious} >
-              <svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
-                <path d="M58 12H4M4 12l10-10M4 12l10 10" />
-              </svg>
+            <button className={`home-hero__control placement-offers__carousel-control${reverseControls ? ' placement-offers__carousel-control--reverse' : ''}`} type="button" aria-label="Previous placement highlight" onClick={showPrevious} >
+              &#8249;
             </button>
-            <button className="placement-offers__carousel-arrow" type="button" aria-label="Next placement highlight" onClick={showNext} >
-              <svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
-                <path d="M2 12h54M56 12 46 2M56 12 46 22" />
-              </svg>
+            <div className="home-hero__indicators">
+              {Array.from({ length: slideCount }, (_, index) => (
+                
+                <button key={index} className={`home-hero__indicator${index === activeIndex ? ' home-hero__indicator--active' : ''}`} type="button" aria-label={`Show placement highlight ${index + 1}`} aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)} />
+              ))}
+            </div>
+            <button className={`home-hero__control placement-offers__carousel-control${reverseControls ? ' placement-offers__carousel-control--reverse' : ''}`} type="button" aria-label="Next placement highlight" onClick={showNext} >
+              &#8250;
             </button>
           </div>
         </section>
